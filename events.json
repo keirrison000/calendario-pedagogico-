@@ -34,7 +34,7 @@
   },
   {
     "id": "ev_02_letivo_1",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-02-02",
     "dateEnd": "2026-02-06",
@@ -45,7 +45,7 @@
   },
   {
     "id": "ev_02_letivo_2",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-02-09",
     "dateEnd": "2026-02-13",
@@ -100,7 +100,7 @@
   },
   {
     "id": "ev_02_letivo_3",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-02-23",
     "dateEnd": "2026-02-27",
@@ -111,7 +111,7 @@
   },
   {
     "id": "ev_03_letivo_1",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-03-02",
     "dateEnd": "2026-03-06",
@@ -122,7 +122,7 @@
   },
   {
     "id": "ev_03_letivo_2",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-03-09",
     "dateEnd": "2026-03-13",
@@ -133,7 +133,7 @@
   },
   {
     "id": "ev_03_letivo_3",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-03-16",
     "dateEnd": "2026-03-20",
@@ -144,7 +144,7 @@
   },
   {
     "id": "ev_03_letivo_4",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-03-23",
     "dateEnd": "2026-03-27",
@@ -155,7 +155,7 @@
   },
   {
     "id": "ev_03_letivo_5",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-03-30",
     "dateEnd": "2026-03-31",
@@ -166,7 +166,7 @@
   },
   {
     "id": "ev_04_letivo_1",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-04-01",
     "dateEnd": "2026-04-02",
@@ -188,7 +188,7 @@
   },
   {
     "id": "ev_04_letivo_2",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-04-06",
     "dateEnd": "2026-04-10",
@@ -199,7 +199,7 @@
   },
   {
     "id": "ev_04_letivo_3",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-04-13",
     "dateEnd": "2026-04-17",
@@ -243,7 +243,7 @@
   },
   {
     "id": "ev_04_letivo_4",
-    "title": "Dias Letivos (Início 2º Bimestre)",
+    "title": "Dia letivo (Início 2º Bimestre)",
     "category": "letivo",
     "dateStart": "2026-04-23",
     "dateEnd": "2026-04-24",
@@ -254,7 +254,7 @@
   },
   {
     "id": "ev_04_letivo_5",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-04-27",
     "dateEnd": "2026-04-30",
@@ -276,7 +276,7 @@
   },
   {
     "id": "ev_05_letivo_1",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-05-04",
     "dateEnd": "2026-05-08",
@@ -287,7 +287,7 @@
   },
   {
     "id": "ev_05_letivo_2",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-05-11",
     "dateEnd": "2026-05-15",
@@ -298,7 +298,7 @@
   },
   {
     "id": "ev_05_letivo_3",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-05-18",
     "dateEnd": "2026-05-22",
@@ -309,7 +309,7 @@
   },
   {
     "id": "ev_05_letivo_4",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-05-25",
     "dateEnd": "2026-05-29",
@@ -320,7 +320,7 @@
   },
   {
     "id": "ev_06_letivo_1",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-06-01",
     "dateEnd": "2026-06-03",
@@ -353,7 +353,7 @@
   },
   {
     "id": "ev_06_letivo_2",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-06-08",
     "dateEnd": "2026-06-12",
@@ -364,7 +364,7 @@
   },
   {
     "id": "ev_06_letivo_3",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-06-15",
     "dateEnd": "2026-06-19",
@@ -375,7 +375,7 @@
   },
   {
     "id": "ev_06_letivo_4",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-06-22",
     "dateEnd": "2026-06-26",
@@ -386,7 +386,7 @@
   },
   {
     "id": "ev_06_letivo_5",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-06-29",
     "dateEnd": "2026-06-30",
@@ -397,7 +397,7 @@
   },
   {
     "id": "ev_07_letivo_1",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-07-01",
     "dateEnd": "2026-07-03",
@@ -418,11 +418,11 @@
     "description": "Encerramento oficial do 2º Bimestre / 1º Semestre (50 dias letivos)"
   },
   {
-    "id": "ev_07_ferias_docente_1",
+    "id": "ev_07_ferias_docente",
     "title": "Férias Docente",
     "category": "ferias",
     "dateStart": "2026-07-07",
-    "dateEnd": "2026-07-08",
+    "dateEnd": "2026-07-21",
     "allDay": true,
     "color": "#ec4899",
     "audience": "Corpo Docente",
@@ -451,17 +451,6 @@
     "description": "Emenda de Feriado de 09 de Julho"
   },
   {
-    "id": "ev_07_ferias_docente_2",
-    "title": "Férias Docente",
-    "category": "ferias",
-    "dateStart": "2026-07-13",
-    "dateEnd": "2026-07-21",
-    "allDay": true,
-    "color": "#ec4899",
-    "audience": "Corpo Docente",
-    "description": "Férias Docente de Julho"
-  },
-  {
     "id": "ev_07_replanejamento",
     "title": "Planejamento / Replanejamento (Não letivo)",
     "category": "planejamento",
@@ -474,7 +463,7 @@
   },
   {
     "id": "ev_07_letivo_2",
-    "title": "Volta Dia Letivo (Início 3º Bimestre)",
+    "title": "Dia letivo (Início 3º Bimestre)",
     "category": "letivo",
     "dateStart": "2026-07-24",
     "dateEnd": "2026-07-24",
@@ -485,7 +474,7 @@
   },
   {
     "id": "ev_07_letivo_3",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-07-27",
     "dateEnd": "2026-07-31",
@@ -496,7 +485,7 @@
   },
   {
     "id": "ev_08_letivo_1",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-08-03",
     "dateEnd": "2026-08-07",
@@ -507,7 +496,7 @@
   },
   {
     "id": "ev_08_letivo_2",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-08-10",
     "dateEnd": "2026-08-14",
@@ -518,7 +507,7 @@
   },
   {
     "id": "ev_08_letivo_3",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-08-17",
     "dateEnd": "2026-08-21",
@@ -529,7 +518,7 @@
   },
   {
     "id": "ev_08_letivo_4",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-08-24",
     "dateEnd": "2026-08-28",
@@ -540,7 +529,7 @@
   },
   {
     "id": "ev_08_letivo_5",
-    "title": "Dia Letivo",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-08-31",
     "dateEnd": "2026-08-31",
@@ -551,7 +540,7 @@
   },
   {
     "id": "ev_09_letivo_1",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-09-01",
     "dateEnd": "2026-09-04",
@@ -573,7 +562,7 @@
   },
   {
     "id": "ev_09_letivo_2",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-09-08",
     "dateEnd": "2026-09-11",
@@ -584,7 +573,7 @@
   },
   {
     "id": "ev_09_letivo_3",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-09-14",
     "dateEnd": "2026-09-18",
@@ -595,7 +584,7 @@
   },
   {
     "id": "ev_09_letivo_4",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-09-21",
     "dateEnd": "2026-09-25",
@@ -606,7 +595,7 @@
   },
   {
     "id": "ev_09_letivo_5",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-09-28",
     "dateEnd": "2026-09-30",
@@ -617,7 +606,7 @@
   },
   {
     "id": "ev_10_letivo_1",
-    "title": "Dia Letivo",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-10-01",
     "dateEnd": "2026-10-01",
@@ -639,7 +628,7 @@
   },
   {
     "id": "ev_10_letivo_2",
-    "title": "Dias Letivos (Início 4º Bimestre)",
+    "title": "Dia letivo (Início 4º Bimestre)",
     "category": "letivo",
     "dateStart": "2026-10-05",
     "dateEnd": "2026-10-09",
@@ -661,7 +650,7 @@
   },
   {
     "id": "ev_10_letivo_3",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-10-13",
     "dateEnd": "2026-10-14",
@@ -683,7 +672,7 @@
   },
   {
     "id": "ev_10_letivo_4",
-    "title": "Dia Letivo",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-10-16",
     "dateEnd": "2026-10-16",
@@ -694,7 +683,7 @@
   },
   {
     "id": "ev_10_letivo_5",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-10-19",
     "dateEnd": "2026-10-23",
@@ -705,7 +694,7 @@
   },
   {
     "id": "ev_10_letivo_6",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-10-26",
     "dateEnd": "2026-10-27",
@@ -727,7 +716,7 @@
   },
   {
     "id": "ev_10_letivo_7",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-10-29",
     "dateEnd": "2026-10-30",
@@ -749,7 +738,7 @@
   },
   {
     "id": "ev_11_letivo_1",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-11-03",
     "dateEnd": "2026-11-06",
@@ -760,7 +749,7 @@
   },
   {
     "id": "ev_11_letivo_2",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-11-09",
     "dateEnd": "2026-11-13",
@@ -782,7 +771,7 @@
   },
   {
     "id": "ev_11_letivo_3",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-11-16",
     "dateEnd": "2026-11-19",
@@ -804,7 +793,7 @@
   },
   {
     "id": "ev_11_letivo_4",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-11-23",
     "dateEnd": "2026-11-27",
@@ -815,7 +804,7 @@
   },
   {
     "id": "ev_11_letivo_5",
-    "title": "Dia Letivo",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-11-30",
     "dateEnd": "2026-11-30",
@@ -826,7 +815,7 @@
   },
   {
     "id": "ev_12_letivo_1",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-12-01",
     "dateEnd": "2026-12-04",
@@ -837,7 +826,7 @@
   },
   {
     "id": "ev_12_letivo_2",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-12-07",
     "dateEnd": "2026-12-11",
@@ -848,7 +837,7 @@
   },
   {
     "id": "ev_12_letivo_3",
-    "title": "Dias Letivos",
+    "title": "Dia letivo",
     "category": "letivo",
     "dateStart": "2026-12-14",
     "dateEnd": "2026-12-17",
@@ -869,11 +858,11 @@
     "description": "Encerramento oficial do 4º Bimestre / Ano Letivo (50 dias letivos)"
   },
   {
-    "id": "ev_12_recesso_1",
+    "id": "ev_12_recesso",
     "title": "Recesso Escolar",
     "category": "recesso",
     "dateStart": "2026-12-19",
-    "dateEnd": "2026-12-24",
+    "dateEnd": "2026-12-31",
     "allDay": true,
     "color": "#16a34a",
     "audience": "Comunidade Escolar",
@@ -891,14 +880,795 @@
     "description": "Feriado Nacional"
   },
   {
-    "id": "ev_12_recesso_2",
+    "id": "ev_2027_01_confraternizacao",
+    "title": "Confraternização Universal",
+    "category": "feriado",
+    "dateStart": "2027-01-01",
+    "dateEnd": "2027-01-01",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_2027_01_ferias_docente",
+    "title": "Férias Docente",
+    "category": "ferias",
+    "dateStart": "2027-01-04",
+    "dateEnd": "2027-01-18",
+    "allDay": true,
+    "color": "#ec4899",
+    "audience": "Corpo Docente",
+    "description": "Férias docentes (04 a 18/01/2027)"
+  },
+  {
+    "id": "ev_2027_01_recesso_escolar",
     "title": "Recesso Escolar",
     "category": "recesso",
-    "dateStart": "2026-12-26",
-    "dateEnd": "2026-12-31",
+    "dateStart": "2027-01-19",
+    "dateEnd": "2027-02-03",
     "allDay": true,
     "color": "#16a34a",
     "audience": "Comunidade Escolar",
-    "description": "Recesso de Final de Ano"
+    "description": "Recesso escolar (19/01 a 03/02/2027)"
+  },
+  {
+    "id": "ev_2027_02_planejamento",
+    "title": "Planejamento",
+    "category": "planejamento",
+    "dateStart": "2027-02-04",
+    "dateEnd": "2027-02-05",
+    "allDay": true,
+    "color": "#eab308",
+    "audience": "Corpo Docente e Gestão",
+    "description": "Planejamento escolar (04 e 05/02/2027)"
+  },
+  {
+    "id": "ev_2027_02_emenda_carnaval",
+    "title": "Emenda de Carnaval",
+    "category": "emenda",
+    "dateStart": "2027-02-08",
+    "dateEnd": "2027-02-08",
+    "allDay": true,
+    "color": "#7c3aed",
+    "audience": "Todos",
+    "description": "Ponto Facultativo"
+  },
+  {
+    "id": "ev_2027_02_carnaval",
+    "title": "Carnaval",
+    "category": "feriado",
+    "dateStart": "2027-02-09",
+    "dateEnd": "2027-02-09",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Ponto Facultativo / Carnaval"
+  },
+  {
+    "id": "ev_2027_02_quarta_cinzas",
+    "title": "Quarta-Feira de Cinzas (Reunião pedagógica após às 12h)",
+    "category": "reuniao_pedagogica",
+    "dateStart": "2027-02-10",
+    "dateEnd": "2027-02-10",
+    "allDay": true,
+    "color": "#ea580c",
+    "audience": "Professores e Equipe Escolar",
+    "description": "Não letivo - Reunião Pedagógica após às 12h"
+  },
+  {
+    "id": "ev_2027_02_inicio_aulas",
+    "title": "Dia letivo (Início das aulas)",
+    "category": "letivo",
+    "dateStart": "2027-02-11",
+    "dateEnd": "2027-02-11",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Início das aulas do ano letivo de 2027"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_1",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-02-12",
+    "dateEnd": "2027-02-12",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_2",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-02-15",
+    "dateEnd": "2027-02-19",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_3",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-02-22",
+    "dateEnd": "2027-02-26",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_4",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-03-01",
+    "dateEnd": "2027-03-05",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_5",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-03-08",
+    "dateEnd": "2027-03-12",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_6",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-03-15",
+    "dateEnd": "2027-03-19",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_7",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-03-22",
+    "dateEnd": "2027-03-25",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_03_sexta_santa",
+    "title": "Sexta-feira Santa",
+    "category": "feriado",
+    "dateStart": "2027-03-26",
+    "dateEnd": "2027-03-26",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado religioso conforme lei municipal"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_8",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-03-29",
+    "dateEnd": "2027-04-02",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_9",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-04-05",
+    "dateEnd": "2027-04-09",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_10",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-04-12",
+    "dateEnd": "2027-04-16",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_11",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-04-19",
+    "dateEnd": "2027-04-20",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_04_tiradentes",
+    "title": "Tiradentes",
+    "category": "feriado",
+    "dateStart": "2027-04-21",
+    "dateEnd": "2027-04-21",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_12",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-04-22",
+    "dateEnd": "2027-04-23",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_13",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-04-26",
+    "dateEnd": "2027-04-30",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_14",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-05-03",
+    "dateEnd": "2027-05-07",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_15",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-05-10",
+    "dateEnd": "2027-05-14",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_16",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-05-17",
+    "dateEnd": "2027-05-21",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_17",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-05-24",
+    "dateEnd": "2027-05-26",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_05_corpus_christi",
+    "title": "Corpus Christi",
+    "category": "feriado",
+    "dateStart": "2027-05-27",
+    "dateEnd": "2027-05-27",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Data móvel, consulte a rede"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_18",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-05-28",
+    "dateEnd": "2027-05-28",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_19",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-05-31",
+    "dateEnd": "2027-06-04",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_20",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-06-07",
+    "dateEnd": "2027-06-11",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_21",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-06-14",
+    "dateEnd": "2027-06-18",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_22",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-06-21",
+    "dateEnd": "2027-06-25",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_23",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-06-28",
+    "dateEnd": "2027-07-02",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_24",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-07-05",
+    "dateEnd": "2027-07-05",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_07_fim_1sem",
+    "title": "Fim do 1º Semestre",
+    "category": "fim_bimestre",
+    "dateStart": "2027-07-06",
+    "dateEnd": "2027-07-06",
+    "allDay": true,
+    "color": "#6b7280",
+    "audience": "Escola Toda",
+    "description": "Encerramento do 1º semestre de 2027 (Resolução SEDUC nº 80/2026)"
+  },
+  {
+    "id": "ev_2027_07_ferias_docente",
+    "title": "Férias Docente",
+    "category": "ferias",
+    "dateStart": "2027-07-07",
+    "dateEnd": "2027-07-21",
+    "allDay": true,
+    "color": "#ec4899",
+    "audience": "Corpo Docente",
+    "description": "Férias docentes de julho (07 a 21/07/2027)"
+  },
+  {
+    "id": "ev_2027_07_replanejamento",
+    "title": "Replanejamento (Não letivo)",
+    "category": "planejamento",
+    "dateStart": "2027-07-22",
+    "dateEnd": "2027-07-23",
+    "allDay": true,
+    "color": "#eab308",
+    "audience": "Professores e Gestão",
+    "description": "Replanejamento do 2º semestre (22 e 23/07/2027)"
+  },
+  {
+    "id": "ev_2027_07_inicio_2sem",
+    "title": "Dia letivo (Início do 2º Semestre)",
+    "category": "letivo",
+    "dateStart": "2027-07-26",
+    "dateEnd": "2027-07-26",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Início do 2º semestre letivo de 2027"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_1",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-07-27",
+    "dateEnd": "2027-07-30",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_2",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-08-02",
+    "dateEnd": "2027-08-06",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_3",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-08-09",
+    "dateEnd": "2027-08-13",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_4",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-08-16",
+    "dateEnd": "2027-08-20",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_5",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-08-23",
+    "dateEnd": "2027-08-27",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_6",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-08-30",
+    "dateEnd": "2027-09-03",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_7",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-09-06",
+    "dateEnd": "2027-09-06",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_09_independencia",
+    "title": "Independência do Brasil",
+    "category": "feriado",
+    "dateStart": "2027-09-07",
+    "dateEnd": "2027-09-07",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_8",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-09-08",
+    "dateEnd": "2027-09-10",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_9",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-09-13",
+    "dateEnd": "2027-09-17",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_10",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-09-20",
+    "dateEnd": "2027-09-24",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_11",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-09-27",
+    "dateEnd": "2027-10-01",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_12",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-10-04",
+    "dateEnd": "2027-10-08",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_13",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-10-11",
+    "dateEnd": "2027-10-11",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_10_aparecida",
+    "title": "Nossa Senhora Aparecida",
+    "category": "feriado",
+    "dateStart": "2027-10-12",
+    "dateEnd": "2027-10-12",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_14",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-10-13",
+    "dateEnd": "2027-10-14",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_10_professor",
+    "title": "Dia do Professor",
+    "category": "feriado",
+    "dateStart": "2027-10-15",
+    "dateEnd": "2027-10-15",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado escolar, consulte a programação da rede"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_15",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-10-18",
+    "dateEnd": "2027-10-22",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_16",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-10-25",
+    "dateEnd": "2027-10-29",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_17",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-11-01",
+    "dateEnd": "2027-11-01",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_11_finados",
+    "title": "Finados",
+    "category": "feriado",
+    "dateStart": "2027-11-02",
+    "dateEnd": "2027-11-02",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_18",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-11-03",
+    "dateEnd": "2027-11-05",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_19",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-11-08",
+    "dateEnd": "2027-11-12",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_11_republica",
+    "title": "Proclamação da República",
+    "category": "feriado",
+    "dateStart": "2027-11-15",
+    "dateEnd": "2027-11-15",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_20",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-11-16",
+    "dateEnd": "2027-11-19",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_21",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-11-22",
+    "dateEnd": "2027-11-26",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_22",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-11-29",
+    "dateEnd": "2027-12-03",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_23",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-12-06",
+    "dateEnd": "2027-12-10",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_24",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-12-13",
+    "dateEnd": "2027-12-17",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_25",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-12-20",
+    "dateEnd": "2027-12-21",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_12_fim_ano_letivo",
+    "title": "Fim do Ano Letivo",
+    "category": "fim_bimestre",
+    "dateStart": "2027-12-22",
+    "dateEnd": "2027-12-22",
+    "allDay": true,
+    "color": "#6b7280",
+    "audience": "Escola Toda",
+    "description": "Encerramento do ano letivo de 2027 (Resolução SEDUC nº 80/2026)"
+  },
+  {
+    "id": "ev_2027_12_recesso",
+    "title": "Recesso Escolar",
+    "category": "recesso",
+    "dateStart": "2027-12-23",
+    "dateEnd": "2027-12-31",
+    "allDay": true,
+    "color": "#16a34a",
+    "audience": "Comunidade Escolar",
+    "description": "Recesso escolar de final de ano (23 a 31/12/2027)"
+  },
+  {
+    "id": "ev_2027_12_natal",
+    "title": "Natal",
+    "category": "feriado",
+    "dateStart": "2027-12-25",
+    "dateEnd": "2027-12-25",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
   }
 ]

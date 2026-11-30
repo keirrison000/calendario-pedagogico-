@@ -1,0 +1,4956 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Antonieta Borges Alves — Calendário Pedagógico</title>
+
+    <meta name="description"
+        content="Calendário pedagógico oficial da Escola Antonieta Borges Alves: organização do ano letivo, bimestres e prazos da coordenação.">
+
+    <!-- Tipografia Limpa & Legível (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Estilos Estruturais e Visuais -->
+    <style>
+/* =========================================================
+   DESIGN SYSTEM — BASE MONOCROMÁTICA & LARANJA SÓLIDO (SEM DEGRADÊS)
+   Foco em Alta Legibilidade, Simplicidade e Usabilidade
+========================================================= */
+
+:root {
+  /* Cores Base Estruturais (Preto, Branco e Tons Neutros Limpos) */
+  --bg-app: #f8fafc;
+  --bg-subtle: #f1f5f9;
+  --surface: #ffffff;
+  --surface-hover: #f8fafc;
+  --surface-active: #e2e8f0;
+  --surface-card: #ffffff;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-subtle: #94a3b8;
+
+  /* Cor Principal: LARANJA SÓLIDO VIVO */
+  --accent-primary: #ea580c;
+  --accent-primary-hover: #c2410c;
+  --accent-primary-active: #9a3412;
+  --accent-light: #fff7ed;
+  --accent-border: #fdba74;
+  --accent-text: #9a3412;
+
+  --border-color: #e2e8f0;
+  --border-color-subtle: #f1f5f9;
+  --border-color-strong: #cbd5e1;
+
+  --today-bg: #fff7ed;
+  --today-indicator: #ea580c;
+  --today-ring: #ea580c;
+
+  --overlay-bg: rgba(15, 23, 42, 0.6);
+
+  --topbar-height: 74px;
+  --side-panel-width: 330px;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.12);
+
+  --transition: 0.15s ease;
+}
+
+[data-theme="dark"] {
+  /* Cores Base Estruturais no Modo Escuro (Preto Puro & Grafite Neutro) */
+  --bg-app: #000000;
+  --bg-subtle: #0f0f12;
+  --surface: #161618;
+  --surface-hover: #1f1f23;
+  --surface-active: #27272b;
+  --surface-card: #161618;
+
+  --text-primary: #f4f4f5;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --text-subtle: #71717a;
+
+  /* Cor Principal: LARANJA SÓLIDO */
+  --accent-primary: #f97316;
+  --accent-primary-hover: #fb923c;
+  --accent-primary-active: #ea580c;
+  --accent-light: rgba(249, 115, 22, 0.16);
+  --accent-border: rgba(249, 115, 22, 0.35);
+  --accent-text: #fdba74;
+
+  --border-color: #27272a;
+  --border-color-subtle: #18181b;
+  --border-color-strong: #3f3f46;
+
+  --today-bg: rgba(249, 115, 22, 0.14);
+  --today-indicator: #f97316;
+  --today-ring: #f97316;
+
+  --overlay-bg: rgba(0, 0, 0, 0.85);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.7);
+}
+
+/* =========================================================
+   RESET & BASE
+========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =========================================================
+   ESTRUTURA PRINCIPAL
+========================================================= */
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-wrapper {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* =========================================================
+   TOPBAR
+========================================================= */
+
+.topbar {
+  height: var(--topbar-height);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+
+/* Chip de Coordenação — Identidade Principal (Lado Esquerdo) */
+.topbar-coord-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+
+.avatar-coord {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-primary);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.avatar-coord svg {
+  width: 24px;
+  height: 24px;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.topbar-coord-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.coord-label {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--accent-primary);
+  letter-spacing: -0.2px;
+  line-height: 1.2;
+}
+
+.coord-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+.topbar-search {
+  height: 44px;
+  flex: 1;
+  max-width: 460px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  transition: var(--transition);
+}
+
+.topbar-search:focus-within {
+  border-color: var(--accent-primary);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
+}
+
+.search-icon svg {
+  width: 17px;
+  height: 17px;
+  color: var(--text-muted);
+  display: block;
+}
+
+.topbar-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.topbar-search input::placeholder {
+  color: var(--text-muted);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-school-tag {
+  background: var(--accent-light);
+  color: var(--accent-primary);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--accent-border);
+}
+
+.icon-btn,
+.theme-toggle-btn {
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  height: 40px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+/* Botões com Acento Laranja (Modo Claro e Impressão) */
+.accent-btn {
+  border-color: var(--accent-border);
+  color: var(--accent-primary);
+  background: var(--accent-light);
+}
+
+.accent-btn:hover {
+  background: var(--accent-primary) !important;
+  border-color: var(--accent-primary) !important;
+  color: #ffffff !important;
+}
+
+.icon-btn svg,
+.theme-toggle-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+  flex: none;
+}
+
+.icon-btn:hover,
+.theme-toggle-btn:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-color-strong);
+}
+
+/* =========================================================
+   ÁREA DE CONTEÚDO
+========================================================= */
+
+.content-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--side-panel-width);
+  gap: 22px;
+  padding: 24px 28px;
+}
+
+.calendar-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* =========================================================
+   BIMESTER NAVIGATION (5 BOTÕES SÓLIDOS)
+========================================================= */
+
+.bimester-bar-card {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bimester-bar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bimester-bar-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bimester-nav-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bimester-btn {
+  flex: 1;
+  min-width: 125px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 700;
+  transition: var(--transition);
+  position: relative;
+  text-align: center;
+}
+
+.bimester-btn .bim-dates {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.bimester-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+/* Botão Ativo: Laranja Sólido Puro (Sem degradê) */
+.bimester-btn.active {
+  background: var(--accent-primary);
+  color: #ffffff;
+  border-color: var(--accent-primary);
+}
+
+.bimester-btn.active .bim-dates {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.bimester-btn.btn-current-today {
+  border-color: var(--accent-border);
+}
+
+.bimester-btn.btn-current-today.active {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+.bimester-btn .live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  position: absolute;
+  top: 8px;
+  right: 9px;
+}
+
+/* =========================================================
+   BARRA DE NAVEGAÇÃO DE MÊS E ANO
+========================================================= */
+
+.calendar-navigation-card {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-month-center {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.month-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.month-nav-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.5;
+}
+
+.month-nav-btn:hover {
+  background: var(--accent-light);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}
+
+.current-period-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.period-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--accent-primary);
+  min-width: 160px;
+  text-align: center;
+}
+
+.period-year-badge {
+  font-size: 13px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+.nav-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* =========================================================
+   BOTÕES GERAIS
+========================================================= */
+
+.btn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition);
+  user-select: none;
+}
+
+.btn:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-color-strong);
+}
+
+.btn-primary {
+  color: #ffffff;
+  border-color: var(--accent-primary);
+  background: var(--accent-primary);
+}
+
+.btn-primary:hover {
+  background: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+}
+
+.btn-danger {
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.3);
+  background: rgba(220, 38, 38, 0.08);
+}
+
+.btn-danger:hover {
+  background: rgba(220, 38, 38, 0.15);
+  border-color: #dc2626;
+}
+
+.view-switcher {
+  display: flex;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  padding: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.view-tab-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 7px 15px;
+  border-radius: var(--radius-xs);
+  font-weight: 700;
+  font-size: 13px;
+  transition: var(--transition);
+}
+
+.view-tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.view-tab-btn.active {
+  background: var(--surface);
+  color: var(--accent-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* =========================================================
+   CALENDÁRIO GRADE MENSAL COM QUADRADINHOS SEPARADOS
+========================================================= */
+
+.calendar-view-container {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+}
+
+.weekday-header-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.weekday-header-cell {
+  padding: 10px 6px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Quadrado individual do dia */
+.month-day-cell {
+  min-height: 128px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  position: relative;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.month-day-cell:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+  z-index: 2;
+}
+
+.month-day-cell.outside-month {
+  background: var(--bg-subtle);
+  opacity: 0.45;
+  border-color: var(--border-color-subtle);
+}
+
+.month-day-cell.is-today {
+  background: var(--today-bg);
+  border: 2px solid var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.month-day-cell.today-pulse {
+  animation: todayHighlightPulse 1.8s ease-in-out;
+}
+
+@keyframes todayHighlightPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.6);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(37, 99, 235, 0);
+    transform: scale(1.02);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+    transform: scale(1);
+  }
+}
+
+.month-day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.day-number-badge {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.is-today .day-number-badge {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+.quick-add-btn {
+  display: none !important;
+}
+
+.events-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.event-chip-item {
+  border-left: 5px solid;
+  border-radius: var(--radius-xs);
+  padding: 5px 8px 5px 9px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  transition: var(--transition);
+  background-color: var(--bg-subtle);
+}
+
+.event-chip-item:hover {
+  filter: brightness(0.96);
+  transform: translateX(2px);
+}
+
+.chip-tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.more-events-indicator {
+  color: var(--accent-text);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  background: var(--accent-light);
+  border: 1px solid var(--accent-border);
+  width: fit-content;
+  margin-top: 2px;
+}
+
+.more-events-indicator:hover {
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+/* =========================================================
+   LEGENDA DE CORES (DIRETA E LIMPA)
+========================================================= */
+
+.calendar-legend-card {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.calendar-legend-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.calendar-legend-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.calendar-legend-items-list {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xs);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  user-select: none;
+}
+
+.legend-item .legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+
+/* =========================================================
+   VISÃO ANUAL
+========================================================= */
+
+.year-view {
+  padding: 10px 0;
+}
+
+.year-view-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.year-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.year-months-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.mini-month {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.mini-month:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+
+.mini-month-header {
+  padding: 10px;
+  background: var(--bg-subtle);
+  font-weight: 800;
+  font-size: 13px;
+  text-align: center;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.mini-weekdays,
+.mini-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 6px;
+  gap: 2px;
+}
+
+.mini-weekdays span {
+  padding: 4px 1px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.mini-day {
+  min-height: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  position: relative;
+  border-radius: 5px;
+  padding: 2px 1px;
+  transition: var(--transition);
+}
+
+.mini-day-number {
+  line-height: 1;
+}
+
+.mini-day.is-today {
+  background: var(--accent-primary) !important;
+  color: #ffffff !important;
+  font-weight: 800;
+}
+
+.mini-day.is-today .mini-day-dot {
+  background-color: #ffffff !important;
+}
+
+.mini-day-dots-container {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  height: 4px;
+}
+
+.mini-day-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* =========================================================
+   PAINEL LATERAL (DIRETO E OBJETIVO)
+========================================================= */
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.panel-card {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-card-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-card-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.panel-content {
+  padding: 16px 18px;
+}
+
+.progress-item {
+  margin-bottom: 14px;
+}
+
+.progress-item:last-child {
+  margin-bottom: 0;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.progress-top strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.progress-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent-primary);
+  transition: width 0.3s ease;
+}
+
+.deadline-item {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border-color-subtle);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.deadline-item:last-child {
+  border-bottom: 0;
+}
+
+.deadline-item:hover {
+  background: var(--surface-hover);
+  padding-left: 22px;
+}
+
+.deadline-title {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.deadline-meta {
+  color: var(--accent-primary);
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deadline-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--accent-light);
+  color: var(--accent-text);
+}
+
+.empty-state {
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+  padding: 24px 16px;
+  font-weight: 500;
+}
+
+/* =========================================================
+   FAB (BOTÃO FLUTUANTE — LARANJA SÓLIDO)
+========================================================= */
+
+.fab-btn {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-md);
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.fab-btn svg {
+  width: 24px;
+  height: 24px;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+}
+
+.fab-btn:hover {
+  background: var(--accent-primary-hover);
+  transform: scale(1.06);
+}
+
+/* =========================================================
+   MODAIS & FORMULÁRIOS
+========================================================= */
+
+.modal-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-bg);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-overlay-backdrop.open {
+  display: flex;
+}
+
+.modal-card {
+  width: min(600px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-card-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+}
+
+.modal-card-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.modal-close-btn {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 18px;
+  display: grid;
+  place-items: center;
+  transition: var(--transition);
+}
+
+.modal-close-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.modal-card-body {
+  padding: 20px;
+  flex: 1;
+}
+
+.modal-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+}
+
+.form-field-group {
+  margin-bottom: 16px;
+}
+
+.form-field-group label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form-grid-2cols {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.input-text,
+.input-select,
+.input-textarea {
+  width: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-primary);
+  outline: none;
+  padding: 10px 12px;
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.input-text:focus,
+.input-select:focus,
+.input-textarea:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
+}
+
+.input-textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.checkbox-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+
+.swatches-palette-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.color-swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.color-swatch.selected {
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 2px var(--surface);
+  transform: scale(1.15);
+}
+
+.details-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.detail-row {
+  display: flex;
+  gap: 12px;
+}
+
+.detail-icon-box {
+  width: 10px;
+  border-radius: 4px;
+  flex: none;
+}
+
+.detail-label {
+  color: var(--text-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.detail-value {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.detail-description {
+  padding: 14px;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  color: var(--text-secondary);
+}
+
+/* =========================================================
+   TOAST NOTIFICATION
+========================================================= */
+
+.toast-notification {
+  position: fixed;
+  right: 24px;
+  top: 85px;
+  z-index: 200;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  background: #0f172a;
+  color: #ffffff;
+  border: 1px solid #334155;
+  box-shadow: var(--shadow-lg);
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: 0.2s ease;
+}
+
+[data-theme="dark"] .toast-notification {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #e2e8f0;
+}
+
+.toast-notification.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 1150px) {
+  .content-area {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .side-panel {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .year-months-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .topbar {
+    padding: 0 16px;
+  }
+
+  .calendar-navigation-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-month-center,
+  .nav-right-actions {
+    justify-content: center;
+  }
+
+  .side-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .year-months-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .topbar {
+    height: auto;
+    min-height: 70px;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .topbar-search {
+    order: 3;
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+
+  .content-area {
+    padding: 12px;
+  }
+
+  .bimester-nav-group {
+    flex-direction: column;
+  }
+
+  .bimester-btn {
+    width: 100%;
+  }
+
+  .month-grid {
+    gap: 6px;
+  }
+
+  .weekday-header-row {
+    gap: 6px;
+  }
+
+  .month-day-cell {
+    min-height: 85px;
+    padding: 6px;
+    border-radius: var(--radius-sm);
+  }
+
+  .weekday-header-cell {
+    padding: 6px 2px;
+    font-size: 10px;
+  }
+
+  .event-chip-item {
+    font-size: 10px;
+    padding: 3px 4px;
+  }
+
+  .quick-add-btn {
+    display: none;
+  }
+
+  .form-grid-2cols {
+    grid-template-columns: 1fr;
+  }
+
+  .year-months-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fab-btn {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
+@media print {
+  .topbar,
+  .calendar-navigation-card,
+  .bimester-bar-card,
+  .calendar-legend-card,
+  .side-panel,
+  .fab-btn {
+    display: none !important;
+  }
+
+  .main-wrapper {
+    width: 100%;
+    margin: 0;
+  }
+
+  .content-area {
+    display: block;
+    padding: 0;
+  }
+
+  body {
+    background: white;
+  }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <div class="main-wrapper">
+
+            <!-- =====================================================
+                 CABEÇALHO SUPERIOR (TOPBAR)
+            ====================================================== -->
+            <header class="topbar">
+                <!-- Coordenação (destaque principal, lado esquerdo) -->
+                <div class="topbar-left">
+                    <div class="topbar-coord-chip">
+                        <div class="avatar-coord">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                        </div>
+                        <div class="topbar-coord-info">
+                            <span class="coord-label">Antonieta Borges Alves</span>
+                            <span class="coord-sub">Calendário Pedagógico</span>
+                        </div>
+                    </div>
+                </div>
+
+            </header>
+
+            <!-- =====================================================
+                 CONTEÚDO PRINCIPAL (CALENDÁRIO & PAINEL LATERAL)
+            ====================================================== -->
+            <main class="content-area">
+
+                <section class="calendar-main">
+
+                    <!-- NAVEGAÇÃO POR BIMESTRE (5 BOTÕES SÓLIDOS DIRETOS) -->
+                    <div class="bimester-bar-card">
+                        <div class="bimester-bar-header">
+                            <div class="bimester-bar-title">
+                                <span>Período Letivo por Bimestre</span>
+                            </div>
+                        </div>
+
+                        <div class="bimester-nav-group" id="bimesterButtonsContainer">
+                            <!-- Gerado dinamicamente via JS -->
+                        </div>
+                    </div>
+
+                    <!-- NAVEGAÇÃO DE MÊS E ANO (CLARA E DIRETA) -->
+                    <div class="calendar-navigation-card">
+
+                        <div class="nav-month-center">
+                            <button class="month-nav-btn" id="calendarPrevMonthBtn" title="Mês Anterior">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="15 18 9 12 15 6"></polyline>
+                                </svg>
+                                <span id="calendarPrevMonthLabel">Mês Anterior</span>
+                            </button>
+
+                            <div class="current-period-display">
+                                <span class="period-title" id="currentPeriodTitle">Janeiro</span>
+                                <span class="period-year-badge" id="currentPeriodYearBadge">2026</span>
+                            </div>
+
+                            <button class="month-nav-btn" id="calendarNextMonthBtn" title="Próximo Mês">
+                                <span id="calendarNextMonthLabel">Próximo Mês</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="nav-right-actions">
+                            <div class="view-switcher" id="calendarViewSwitcher">
+                                <button class="view-tab-btn active" data-view="month">
+                                    Visão Mensal
+                                </button>
+
+                                <button class="view-tab-btn" data-view="year">
+                                    Visão Anual
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- GRADE DO CALENDÁRIO COM DIAS SEPARADOS -->
+                    <div class="calendar-view-container" id="calendarActiveViewContainer"></div>
+
+                    <!-- LEGENDA DE CORES DAS CATEGORIAS (PARTE INFERIOR) -->
+                    <div class="calendar-legend-card">
+                        <div class="calendar-legend-header">
+                            <span class="calendar-legend-title">
+                                Legenda de Categorias e Cores
+                            </span>
+                        </div>
+                        <div class="calendar-legend-items-list" id="calendarCategoriesLegend">
+                            <!-- Gerado dinamicamente via JS -->
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- =====================================================
+                     PAINEL LATERAL (DIRETO E OBJETIVO)
+                ====================================================== -->
+                <aside class="side-panel">
+
+                    <!-- CARD 1: ANDAMENTO DO PERÍODO LETIVO -->
+                    <div class="panel-card">
+                        <div class="panel-card-header">
+                            <span class="panel-card-title">
+                                Andamento do Ano Letivo
+                            </span>
+                        </div>
+                        <div id="bimesterProgressContainer"></div>
+                    </div>
+
+                    <!-- CARD 2: PRÓXIMOS COMPROMISSOS -->
+                    <div class="panel-card">
+                        <div class="panel-card-header">
+                            <span class="panel-card-title">
+                                Próximos Compromissos
+                            </span>
+                        </div>
+                        <div id="coordinationDeadlinesListContainer"></div>
+                    </div>
+
+                </aside>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+
+
+
+
+    <!-- =========================================================
+         MODAL — DETALHES DO EVENTO
+    ========================================================== -->
+    <div class="modal-overlay-backdrop" id="eventDetailsModalOverlay">
+        <div class="modal-card">
+            <div class="modal-card-header">
+                <h3>Detalhes do Compromisso</h3>
+                <button class="modal-close-btn" data-close-modal title="Fechar">✕</button>
+            </div>
+
+            <div class="modal-card-body" id="eventDetailsModalContent"></div>
+
+            <div class="modal-card-footer">
+                <div style="margin-left:auto;"></div>
+                <button class="btn btn-primary" data-close-modal>Fechar</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =========================================================
+         MODAL — EVENTOS DO DIA
+    ========================================================== -->
+    <div class="modal-overlay-backdrop" id="dayEventsModalOverlay">
+        <div class="modal-card" style="max-width:520px;">
+            <div class="modal-card-header">
+                <h3 id="dayEventsModalTitle">Compromissos do Dia</h3>
+                <button class="modal-close-btn" data-close-modal title="Fechar">✕</button>
+            </div>
+
+            <div class="modal-card-body" id="dayEventsModalContent"></div>
+
+            <div class="modal-card-footer">
+                <div style="margin-left:auto;"></div>
+                <button class="btn btn-primary" data-close-modal>Fechar</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- TOAST DE NOTIFICAÇÃO -->
+    <div class="toast-notification" id="appToastNotification"></div>
+
+    <!-- DADOS DOS EVENTOS E JAVASCRIPT MODULAR -->
+    <script>
+const CALENDAR_EVENTS_DATA = [
+  {
+    "id": "ev_01_confraternizacao",
+    "title": "Confraternização Universal",
+    "category": "feriado",
+    "dateStart": "2026-01-01",
+    "dateEnd": "2026-01-01",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_01_ferias_docente",
+    "title": "Férias Docente",
+    "category": "ferias",
+    "dateStart": "2026-01-02",
+    "dateEnd": "2026-01-16",
+    "allDay": true,
+    "color": "#ec4899",
+    "audience": "Corpo Docente",
+    "description": "Período de férias regulamentares dos professores"
+  },
+  {
+    "id": "ev_01_recesso_escolar",
+    "title": "Recesso Escolar",
+    "category": "recesso",
+    "dateStart": "2026-01-17",
+    "dateEnd": "2026-01-31",
+    "allDay": true,
+    "color": "#16a34a",
+    "audience": "Comunidade Escolar",
+    "description": "Recesso de Janeiro"
+  },
+  {
+    "id": "ev_02_letivo_1",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-02-02",
+    "dateEnd": "2026-02-06",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Início das aulas e atividades pedagógicas"
+  },
+  {
+    "id": "ev_02_letivo_2",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-02-09",
+    "dateEnd": "2026-02-13",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_02_emenda_carnaval",
+    "title": "Emenda de Carnaval",
+    "category": "emenda",
+    "dateStart": "2026-02-16",
+    "dateEnd": "2026-02-16",
+    "allDay": true,
+    "color": "#7c3aed",
+    "audience": "Todos",
+    "description": "Ponto Facultativo"
+  },
+  {
+    "id": "ev_02_carnaval",
+    "title": "Carnaval",
+    "category": "feriado",
+    "dateStart": "2026-02-17",
+    "dateEnd": "2026-02-17",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Ponto Facultativo / Carnaval"
+  },
+  {
+    "id": "ev_02_quarta_cinzas",
+    "title": "Quarta-Feira de Cinzas (Reunião pedagógica após às 12h)",
+    "category": "reuniao_pedagogica",
+    "dateStart": "2026-02-18",
+    "dateEnd": "2026-02-18",
+    "allDay": true,
+    "color": "#ea580c",
+    "audience": "Professores e Equipe Escolar",
+    "description": "Não letivo - Reunião Pedagógica após às 12h"
+  },
+  {
+    "id": "ev_02_planejamento",
+    "title": "Planejamento / Replanejamento (Não letivo)",
+    "category": "planejamento",
+    "dateStart": "2026-02-19",
+    "dateEnd": "2026-02-20",
+    "allDay": true,
+    "color": "#eab308",
+    "audience": "Corpo Docente e Gestão",
+    "description": "Planejamento e alinhamento do ano letivo"
+  },
+  {
+    "id": "ev_02_letivo_3",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-02-23",
+    "dateEnd": "2026-02-27",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_03_letivo_1",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-03-02",
+    "dateEnd": "2026-03-06",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_03_letivo_2",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-03-09",
+    "dateEnd": "2026-03-13",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_03_letivo_3",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-03-16",
+    "dateEnd": "2026-03-20",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_03_letivo_4",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-03-23",
+    "dateEnd": "2026-03-27",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_03_letivo_5",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-03-30",
+    "dateEnd": "2026-03-31",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_04_letivo_1",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-04-01",
+    "dateEnd": "2026-04-02",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_04_paixao_cristo",
+    "title": "Paixão de Cristo",
+    "category": "feriado",
+    "dateStart": "2026-04-03",
+    "dateEnd": "2026-04-03",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional (Sexta-feira Santa)"
+  },
+  {
+    "id": "ev_04_letivo_2",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-04-06",
+    "dateEnd": "2026-04-10",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_04_letivo_3",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-04-13",
+    "dateEnd": "2026-04-17",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_04_emenda_tiradentes",
+    "title": "Emenda de Feriado",
+    "category": "emenda",
+    "dateStart": "2026-04-20",
+    "dateEnd": "2026-04-20",
+    "allDay": true,
+    "color": "#7c3aed",
+    "audience": "Todos",
+    "description": "Emenda Tiradentes"
+  },
+  {
+    "id": "ev_04_tiradentes",
+    "title": "Tiradentes",
+    "category": "feriado",
+    "dateStart": "2026-04-21",
+    "dateEnd": "2026-04-21",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_04_fim_1bi",
+    "title": "Fim do 1º Bimestre",
+    "category": "fim_bimestre",
+    "dateStart": "2026-04-22",
+    "dateEnd": "2026-04-22",
+    "allDay": true,
+    "color": "#6b7280",
+    "audience": "Escola Toda",
+    "description": "Encerramento oficial do 1º Bimestre (50 dias letivos)"
+  },
+  {
+    "id": "ev_04_letivo_4",
+    "title": "Dia letivo (Início 2º Bimestre)",
+    "category": "letivo",
+    "dateStart": "2026-04-23",
+    "dateEnd": "2026-04-24",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Início do 2º Bimestre"
+  },
+  {
+    "id": "ev_04_letivo_5",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-04-27",
+    "dateEnd": "2026-04-30",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_05_dia_trabalhador",
+    "title": "Dia do Trabalhador",
+    "category": "feriado",
+    "dateStart": "2026-05-01",
+    "dateEnd": "2026-05-01",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_05_letivo_1",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-05-04",
+    "dateEnd": "2026-05-08",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_05_letivo_2",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-05-11",
+    "dateEnd": "2026-05-15",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_05_letivo_3",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-05-18",
+    "dateEnd": "2026-05-22",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_05_letivo_4",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-05-25",
+    "dateEnd": "2026-05-29",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_06_letivo_1",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-06-01",
+    "dateEnd": "2026-06-03",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_06_corpus_christi",
+    "title": "Corpus Christi",
+    "category": "feriado",
+    "dateStart": "2026-06-04",
+    "dateEnd": "2026-06-04",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Ponto Facultativo"
+  },
+  {
+    "id": "ev_06_emenda_corpus",
+    "title": "Emenda de Corpus Christi",
+    "category": "emenda",
+    "dateStart": "2026-06-05",
+    "dateEnd": "2026-06-05",
+    "allDay": true,
+    "color": "#7c3aed",
+    "audience": "Todos",
+    "description": "Emenda de Corpus Christi"
+  },
+  {
+    "id": "ev_06_letivo_2",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-06-08",
+    "dateEnd": "2026-06-12",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_06_letivo_3",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-06-15",
+    "dateEnd": "2026-06-19",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_06_letivo_4",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-06-22",
+    "dateEnd": "2026-06-26",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_06_letivo_5",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-06-29",
+    "dateEnd": "2026-06-30",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_07_letivo_1",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-07-01",
+    "dateEnd": "2026-07-03",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_07_fim_2bi",
+    "title": "Fim do 2º Bimestre",
+    "category": "fim_bimestre",
+    "dateStart": "2026-07-06",
+    "dateEnd": "2026-07-06",
+    "allDay": true,
+    "color": "#6b7280",
+    "audience": "Escola Toda",
+    "description": "Encerramento oficial do 2º Bimestre / 1º Semestre (50 dias letivos)"
+  },
+  {
+    "id": "ev_07_ferias_docente",
+    "title": "Férias Docente",
+    "category": "ferias",
+    "dateStart": "2026-07-07",
+    "dateEnd": "2026-07-21",
+    "allDay": true,
+    "color": "#ec4899",
+    "audience": "Corpo Docente",
+    "description": "Férias Docente de Julho"
+  },
+  {
+    "id": "ev_07_revolucao",
+    "title": "Revolução Constitucionalista",
+    "category": "feriado",
+    "dateStart": "2026-07-09",
+    "dateEnd": "2026-07-09",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Estadual"
+  },
+  {
+    "id": "ev_07_emenda_revolucao",
+    "title": "Emenda de Feriado",
+    "category": "emenda",
+    "dateStart": "2026-07-10",
+    "dateEnd": "2026-07-10",
+    "allDay": true,
+    "color": "#7c3aed",
+    "audience": "Todos",
+    "description": "Emenda de Feriado de 09 de Julho"
+  },
+  {
+    "id": "ev_07_replanejamento",
+    "title": "Planejamento / Replanejamento (Não letivo)",
+    "category": "planejamento",
+    "dateStart": "2026-07-22",
+    "dateEnd": "2026-07-23",
+    "allDay": true,
+    "color": "#eab308",
+    "audience": "Professores e Gestão",
+    "description": "Replanejamento do 2º Semestre"
+  },
+  {
+    "id": "ev_07_letivo_2",
+    "title": "Dia letivo (Início 3º Bimestre)",
+    "category": "letivo",
+    "dateStart": "2026-07-24",
+    "dateEnd": "2026-07-24",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Retorno das aulas / Início do 3º Bimestre"
+  },
+  {
+    "id": "ev_07_letivo_3",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-07-27",
+    "dateEnd": "2026-07-31",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_08_letivo_1",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-08-03",
+    "dateEnd": "2026-08-07",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_08_letivo_2",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-08-10",
+    "dateEnd": "2026-08-14",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_08_letivo_3",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-08-17",
+    "dateEnd": "2026-08-21",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_08_letivo_4",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-08-24",
+    "dateEnd": "2026-08-28",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_08_letivo_5",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-08-31",
+    "dateEnd": "2026-08-31",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_09_letivo_1",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-09-01",
+    "dateEnd": "2026-09-04",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_09_independencia",
+    "title": "Independência do Brasil",
+    "category": "feriado",
+    "dateStart": "2026-09-07",
+    "dateEnd": "2026-09-07",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_09_letivo_2",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-09-08",
+    "dateEnd": "2026-09-11",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_09_letivo_3",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-09-14",
+    "dateEnd": "2026-09-18",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_09_letivo_4",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-09-21",
+    "dateEnd": "2026-09-25",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_09_letivo_5",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-09-28",
+    "dateEnd": "2026-09-30",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_10_letivo_1",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-10-01",
+    "dateEnd": "2026-10-01",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_10_fim_3bi",
+    "title": "Fim do 3º Bimestre",
+    "category": "fim_bimestre",
+    "dateStart": "2026-10-02",
+    "dateEnd": "2026-10-02",
+    "allDay": true,
+    "color": "#6b7280",
+    "audience": "Escola Toda",
+    "description": "Encerramento oficial do 3º Bimestre (50 dias letivos)"
+  },
+  {
+    "id": "ev_10_letivo_2",
+    "title": "Dia letivo (Início 4º Bimestre)",
+    "category": "letivo",
+    "dateStart": "2026-10-05",
+    "dateEnd": "2026-10-09",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Início do 4º Bimestre"
+  },
+  {
+    "id": "ev_10_aparecida",
+    "title": "Nossa Senhora Aparecida",
+    "category": "feriado",
+    "dateStart": "2026-10-12",
+    "dateEnd": "2026-10-12",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_10_letivo_3",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-10-13",
+    "dateEnd": "2026-10-14",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_10_dia_professor",
+    "title": "Dia do Professor",
+    "category": "feriado",
+    "dateStart": "2026-10-15",
+    "dateEnd": "2026-10-15",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Escolar / Dia do Professor"
+  },
+  {
+    "id": "ev_10_letivo_4",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-10-16",
+    "dateEnd": "2026-10-16",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_10_letivo_5",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-10-19",
+    "dateEnd": "2026-10-23",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_10_letivo_6",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-10-26",
+    "dateEnd": "2026-10-27",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_10_servidor_publico",
+    "title": "Dia do Servidor Público",
+    "category": "feriado",
+    "dateStart": "2026-10-28",
+    "dateEnd": "2026-10-28",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Funcionários Públicos",
+    "description": "Ponto Facultativo"
+  },
+  {
+    "id": "ev_10_letivo_7",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-10-29",
+    "dateEnd": "2026-10-30",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_11_finados",
+    "title": "Finados",
+    "category": "feriado",
+    "dateStart": "2026-11-02",
+    "dateEnd": "2026-11-02",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_11_letivo_1",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-11-03",
+    "dateEnd": "2026-11-06",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_11_letivo_2",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-11-09",
+    "dateEnd": "2026-11-13",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_11_proclamacao",
+    "title": "Proclamação da República",
+    "category": "feriado",
+    "dateStart": "2026-11-15",
+    "dateEnd": "2026-11-15",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_11_letivo_3",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-11-16",
+    "dateEnd": "2026-11-19",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_11_consciencia_negra",
+    "title": "Consciência Negra",
+    "category": "feriado",
+    "dateStart": "2026-11-20",
+    "dateEnd": "2026-11-20",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_11_letivo_4",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-11-23",
+    "dateEnd": "2026-11-27",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_11_letivo_5",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-11-30",
+    "dateEnd": "2026-11-30",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_12_letivo_1",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-12-01",
+    "dateEnd": "2026-12-04",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_12_letivo_2",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-12-07",
+    "dateEnd": "2026-12-11",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_12_letivo_3",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2026-12-14",
+    "dateEnd": "2026-12-17",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_12_fim_4bi",
+    "title": "Fim do 4º Bimestre (Término do Ano Letivo)",
+    "category": "fim_bimestre",
+    "dateStart": "2026-12-18",
+    "dateEnd": "2026-12-18",
+    "allDay": true,
+    "color": "#6b7280",
+    "audience": "Escola Toda",
+    "description": "Encerramento oficial do 4º Bimestre / Ano Letivo (50 dias letivos)"
+  },
+  {
+    "id": "ev_12_recesso",
+    "title": "Recesso Escolar",
+    "category": "recesso",
+    "dateStart": "2026-12-19",
+    "dateEnd": "2026-12-31",
+    "allDay": true,
+    "color": "#16a34a",
+    "audience": "Comunidade Escolar",
+    "description": "Recesso de Final de Ano"
+  },
+  {
+    "id": "ev_12_natal",
+    "title": "Natal",
+    "category": "feriado",
+    "dateStart": "2026-12-25",
+    "dateEnd": "2026-12-25",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_2027_01_confraternizacao",
+    "title": "Confraternização Universal",
+    "category": "feriado",
+    "dateStart": "2027-01-01",
+    "dateEnd": "2027-01-01",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_2027_01_ferias_docente",
+    "title": "Férias Docente",
+    "category": "ferias",
+    "dateStart": "2027-01-04",
+    "dateEnd": "2027-01-18",
+    "allDay": true,
+    "color": "#ec4899",
+    "audience": "Corpo Docente",
+    "description": "Férias docentes (04 a 18/01/2027)"
+  },
+  {
+    "id": "ev_2027_01_recesso_escolar",
+    "title": "Recesso Escolar",
+    "category": "recesso",
+    "dateStart": "2027-01-19",
+    "dateEnd": "2027-02-03",
+    "allDay": true,
+    "color": "#16a34a",
+    "audience": "Comunidade Escolar",
+    "description": "Recesso escolar (19/01 a 03/02/2027)"
+  },
+  {
+    "id": "ev_2027_02_planejamento",
+    "title": "Planejamento",
+    "category": "planejamento",
+    "dateStart": "2027-02-04",
+    "dateEnd": "2027-02-05",
+    "allDay": true,
+    "color": "#eab308",
+    "audience": "Corpo Docente e Gestão",
+    "description": "Planejamento escolar (04 e 05/02/2027)"
+  },
+  {
+    "id": "ev_2027_02_emenda_carnaval",
+    "title": "Emenda de Carnaval",
+    "category": "emenda",
+    "dateStart": "2027-02-08",
+    "dateEnd": "2027-02-08",
+    "allDay": true,
+    "color": "#7c3aed",
+    "audience": "Todos",
+    "description": "Ponto Facultativo"
+  },
+  {
+    "id": "ev_2027_02_carnaval",
+    "title": "Carnaval",
+    "category": "feriado",
+    "dateStart": "2027-02-09",
+    "dateEnd": "2027-02-09",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Ponto Facultativo / Carnaval"
+  },
+  {
+    "id": "ev_2027_02_quarta_cinzas",
+    "title": "Quarta-Feira de Cinzas (Reunião pedagógica após às 12h)",
+    "category": "reuniao_pedagogica",
+    "dateStart": "2027-02-10",
+    "dateEnd": "2027-02-10",
+    "allDay": true,
+    "color": "#ea580c",
+    "audience": "Professores e Equipe Escolar",
+    "description": "Não letivo - Reunião Pedagógica após às 12h"
+  },
+  {
+    "id": "ev_2027_02_inicio_aulas",
+    "title": "Dia letivo (Início das aulas)",
+    "category": "letivo",
+    "dateStart": "2027-02-11",
+    "dateEnd": "2027-02-11",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Início das aulas do ano letivo de 2027"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_1",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-02-12",
+    "dateEnd": "2027-02-12",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_2",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-02-15",
+    "dateEnd": "2027-02-19",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_3",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-02-22",
+    "dateEnd": "2027-02-26",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_4",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-03-01",
+    "dateEnd": "2027-03-05",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_5",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-03-08",
+    "dateEnd": "2027-03-12",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_6",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-03-15",
+    "dateEnd": "2027-03-19",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_7",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-03-22",
+    "dateEnd": "2027-03-25",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_03_sexta_santa",
+    "title": "Sexta-feira Santa",
+    "category": "feriado",
+    "dateStart": "2027-03-26",
+    "dateEnd": "2027-03-26",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado religioso conforme lei municipal"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_8",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-03-29",
+    "dateEnd": "2027-04-02",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_9",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-04-05",
+    "dateEnd": "2027-04-09",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_10",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-04-12",
+    "dateEnd": "2027-04-16",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_11",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-04-19",
+    "dateEnd": "2027-04-20",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_04_tiradentes",
+    "title": "Tiradentes",
+    "category": "feriado",
+    "dateStart": "2027-04-21",
+    "dateEnd": "2027-04-21",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_12",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-04-22",
+    "dateEnd": "2027-04-23",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_13",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-04-26",
+    "dateEnd": "2027-04-30",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_14",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-05-03",
+    "dateEnd": "2027-05-07",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_15",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-05-10",
+    "dateEnd": "2027-05-14",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_16",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-05-17",
+    "dateEnd": "2027-05-21",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_17",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-05-24",
+    "dateEnd": "2027-05-26",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_05_corpus_christi",
+    "title": "Corpus Christi",
+    "category": "feriado",
+    "dateStart": "2027-05-27",
+    "dateEnd": "2027-05-27",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Data móvel, consulte a rede"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_18",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-05-28",
+    "dateEnd": "2027-05-28",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_19",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-05-31",
+    "dateEnd": "2027-06-04",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_20",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-06-07",
+    "dateEnd": "2027-06-11",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_21",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-06-14",
+    "dateEnd": "2027-06-18",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_22",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-06-21",
+    "dateEnd": "2027-06-25",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_23",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-06-28",
+    "dateEnd": "2027-07-02",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem1_letivo_24",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-07-05",
+    "dateEnd": "2027-07-05",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_07_fim_1sem",
+    "title": "Fim do 1º Semestre",
+    "category": "fim_bimestre",
+    "dateStart": "2027-07-06",
+    "dateEnd": "2027-07-06",
+    "allDay": true,
+    "color": "#6b7280",
+    "audience": "Escola Toda",
+    "description": "Encerramento do 1º semestre de 2027 (Resolução SEDUC nº 80/2026)"
+  },
+  {
+    "id": "ev_2027_07_ferias_docente",
+    "title": "Férias Docente",
+    "category": "ferias",
+    "dateStart": "2027-07-07",
+    "dateEnd": "2027-07-21",
+    "allDay": true,
+    "color": "#ec4899",
+    "audience": "Corpo Docente",
+    "description": "Férias docentes de julho (07 a 21/07/2027)"
+  },
+  {
+    "id": "ev_2027_07_replanejamento",
+    "title": "Replanejamento (Não letivo)",
+    "category": "planejamento",
+    "dateStart": "2027-07-22",
+    "dateEnd": "2027-07-23",
+    "allDay": true,
+    "color": "#eab308",
+    "audience": "Professores e Gestão",
+    "description": "Replanejamento do 2º semestre (22 e 23/07/2027)"
+  },
+  {
+    "id": "ev_2027_07_inicio_2sem",
+    "title": "Dia letivo (Início do 2º Semestre)",
+    "category": "letivo",
+    "dateStart": "2027-07-26",
+    "dateEnd": "2027-07-26",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Início do 2º semestre letivo de 2027"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_1",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-07-27",
+    "dateEnd": "2027-07-30",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_2",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-08-02",
+    "dateEnd": "2027-08-06",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_3",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-08-09",
+    "dateEnd": "2027-08-13",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_4",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-08-16",
+    "dateEnd": "2027-08-20",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_5",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-08-23",
+    "dateEnd": "2027-08-27",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_6",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-08-30",
+    "dateEnd": "2027-09-03",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_7",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-09-06",
+    "dateEnd": "2027-09-06",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_09_independencia",
+    "title": "Independência do Brasil",
+    "category": "feriado",
+    "dateStart": "2027-09-07",
+    "dateEnd": "2027-09-07",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_8",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-09-08",
+    "dateEnd": "2027-09-10",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_9",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-09-13",
+    "dateEnd": "2027-09-17",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_10",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-09-20",
+    "dateEnd": "2027-09-24",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_11",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-09-27",
+    "dateEnd": "2027-10-01",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_12",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-10-04",
+    "dateEnd": "2027-10-08",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_13",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-10-11",
+    "dateEnd": "2027-10-11",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_10_aparecida",
+    "title": "Nossa Senhora Aparecida",
+    "category": "feriado",
+    "dateStart": "2027-10-12",
+    "dateEnd": "2027-10-12",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_14",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-10-13",
+    "dateEnd": "2027-10-14",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_10_professor",
+    "title": "Dia do Professor",
+    "category": "feriado",
+    "dateStart": "2027-10-15",
+    "dateEnd": "2027-10-15",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado escolar, consulte a programação da rede"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_15",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-10-18",
+    "dateEnd": "2027-10-22",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_16",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-10-25",
+    "dateEnd": "2027-10-29",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_17",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-11-01",
+    "dateEnd": "2027-11-01",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_11_finados",
+    "title": "Finados",
+    "category": "feriado",
+    "dateStart": "2027-11-02",
+    "dateEnd": "2027-11-02",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_18",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-11-03",
+    "dateEnd": "2027-11-05",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_19",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-11-08",
+    "dateEnd": "2027-11-12",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_11_republica",
+    "title": "Proclamação da República",
+    "category": "feriado",
+    "dateStart": "2027-11-15",
+    "dateEnd": "2027-11-15",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_20",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-11-16",
+    "dateEnd": "2027-11-19",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_21",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-11-22",
+    "dateEnd": "2027-11-26",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_22",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-11-29",
+    "dateEnd": "2027-12-03",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_23",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-12-06",
+    "dateEnd": "2027-12-10",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_24",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-12-13",
+    "dateEnd": "2027-12-17",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_sem2_letivo_25",
+    "title": "Dia letivo",
+    "category": "letivo",
+    "dateStart": "2027-12-20",
+    "dateEnd": "2027-12-21",
+    "allDay": true,
+    "color": "#5c93c4",
+    "audience": "Alunos e Professores",
+    "description": "Aulas regulares"
+  },
+  {
+    "id": "ev_2027_12_fim_ano_letivo",
+    "title": "Fim do Ano Letivo",
+    "category": "fim_bimestre",
+    "dateStart": "2027-12-22",
+    "dateEnd": "2027-12-22",
+    "allDay": true,
+    "color": "#6b7280",
+    "audience": "Escola Toda",
+    "description": "Encerramento do ano letivo de 2027 (Resolução SEDUC nº 80/2026)"
+  },
+  {
+    "id": "ev_2027_12_recesso",
+    "title": "Recesso Escolar",
+    "category": "recesso",
+    "dateStart": "2027-12-23",
+    "dateEnd": "2027-12-31",
+    "allDay": true,
+    "color": "#16a34a",
+    "audience": "Comunidade Escolar",
+    "description": "Recesso escolar de final de ano (23 a 31/12/2027)"
+  },
+  {
+    "id": "ev_2027_12_natal",
+    "title": "Natal",
+    "category": "feriado",
+    "dateStart": "2027-12-25",
+    "dateEnd": "2027-12-25",
+    "allDay": true,
+    "color": "#dc2626",
+    "audience": "Todos",
+    "description": "Feriado Nacional"
+  }
+];
+
+    </script>
+    <script>
+/**
+ * Calendário Pedagógico — Antonieta Borges Alves
+ * Sistema Oficial de Planejamento Escolar e Prazos da Coordenação
+ */
+
+const CP = {
+  /* =========================================================
+     CONFIGURAÇÃO & CATEGORIAS (LIMPAS E DIRETAS)
+  ========================================================= */
+  config: {
+    categories: {
+      feriado: {
+        label: "Feriado nacional ou ponto facultativo",
+        color: "#dc2626",
+        important: true
+      },
+      emenda: {
+        label: "Emenda de feriado",
+        color: "#7c3aed",
+        important: false
+      },
+      ferias: {
+        label: "Férias Docente",
+        color: "#ec4899",
+        important: false
+      },
+      recesso: {
+        label: "Recesso escolar",
+        color: "#16a34a",
+        important: false
+      },
+      letivo: {
+        label: "Dia letivo",
+        color: "#5c93c4",
+        important: false
+      },
+      planejamento: {
+        label: "Planejamento/Replanejamento (Não letivo)",
+        color: "#eab308",
+        important: true
+      },
+      fim_bimestre: {
+        label: "Fim do bimestre",
+        color: "#6b7280",
+        important: true
+      },
+      reuniao_pedagogica: {
+        label: "Não letivo - (Reunião pedagógica após às 12h)",
+        color: "#ea580c",
+        important: true
+      }
+    },
+
+    weekdaysShort: ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+
+    monthsFull: [
+      "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+      "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+    ],
+
+    monthsShort: [
+      "Jan", "Fev", "Mar", "Abr", "Mai", "Jun",
+      "Jul", "Ago", "Set", "Out", "Nov", "Dez"
+    ],
+
+    monthMeta: [
+      { daysLetivos: 0, notes: "01 - Confraternização universal" },
+      { daysLetivos: 15, notes: "16 - Emenda de Carnaval | 17 - Carnaval | 18 - Quarta-Feira de cinzas (Reunião após 12h) | 19 e 20 - Planejamento" },
+      { daysLetivos: 22, notes: "22 dias letivos (Sem feriados)" },
+      { daysLetivos: 19, notes: "03 - Paixão de Cristo | 20 - Emenda de Tiradentes | 21 - Tiradentes | 22 - Fim do 1º Bimestre" },
+      { daysLetivos: 20, notes: "01 - Dia do trabalhador" },
+      { daysLetivos: 20, notes: "04 - Corpus Christi | 05 - Emenda de Corpus Christi" },
+      { daysLetivos: 10, notes: "06 - Fim do 2º Bimestre | 07 a 21 - Férias Docente | 09 - Revolução Constitucionalista | 10 - Emenda | 22 e 23 - Replanejamento" },
+      { daysLetivos: 21, notes: "21 dias letivos (Sem feriados)" },
+      { daysLetivos: 21, notes: "07 - Independência do Brasil" },
+      { daysLetivos: 19, notes: "02 - Fim do 3º Bimestre | 12 - Nossa Senhora Aparecida | 15 - Dia do professor | 28 - Dia do servidor público" },
+      { daysLetivos: 19, notes: "02 - Finados | 15 - Proclamação da República | 20 - Consciência Negra" },
+      { daysLetivos: 14, notes: "18 - Fim do 4º Bimestre (Término Letivo) | 25 - Natal | 19 a 31 - Recesso Escolar" }
+    ],
+
+    getBimesters(year) {
+      if (year === 2027) {
+        return [
+          {
+            n: 1,
+            label: "1º Bimestre",
+            start: new Date(2027, 1, 11, 0, 0, 0),       // 11/02/2027
+            end: new Date(2027, 3, 23, 23, 59, 59, 999)  // 23/04/2027
+          },
+          {
+            n: 2,
+            label: "2º Bimestre",
+            start: new Date(2027, 3, 26, 0, 0, 0),       // 26/04/2027
+            end: new Date(2027, 6, 6, 23, 59, 59, 999)   // 06/07/2027
+          },
+          {
+            n: 3,
+            label: "3º Bimestre",
+            start: new Date(2027, 6, 26, 0, 0, 0),       // 26/07/2027
+            end: new Date(2027, 9, 5, 23, 59, 59, 999)   // 05/10/2027
+          },
+          {
+            n: 4,
+            label: "4º Bimestre",
+            start: new Date(2027, 9, 6, 0, 0, 0),        // 06/10/2027
+            end: new Date(2027, 11, 22, 23, 59, 59, 999) // 22/12/2027
+          }
+        ];
+      }
+
+      return [
+        {
+          n: 1,
+          label: "1º Bimestre",
+          start: new Date(year, 1, 4, 0, 0, 0),        // 04/02/2026
+          end: new Date(year, 3, 22, 23, 59, 59, 999)  // 22/04/2026
+        },
+        {
+          n: 2,
+          label: "2º Bimestre",
+          start: new Date(year, 3, 23, 0, 0, 0),       // 23/04/2026
+          end: new Date(year, 6, 6, 23, 59, 59, 999)   // 06/07/2026
+        },
+        {
+          n: 3,
+          label: "3º Bimestre",
+          start: new Date(year, 6, 24, 0, 0, 0),       // 24/07/2026
+          end: new Date(year, 9, 2, 23, 59, 59, 999)   // 02/10/2026
+        },
+        {
+          n: 4,
+          label: "4º Bimestre",
+          start: new Date(year, 9, 5, 0, 0, 0),        // 05/10/2026
+          end: new Date(year, 11, 18, 23, 59, 59, 999) // 18/12/2026
+        }
+      ];
+    }
+  },
+
+  /* =========================================================
+     UTILITÁRIOS
+  ========================================================= */
+  utils: {
+    pad(num) {
+      return String(num).padStart(2, "0");
+    },
+
+    toISO(date) {
+      const d = new Date(date);
+      return (
+        d.getFullYear() +
+        "-" +
+        this.pad(d.getMonth() + 1) +
+        "-" +
+        this.pad(d.getDate())
+      );
+    },
+
+    parseISO(value) {
+      if (!value) return new Date();
+      const parts = value.split("-").map(Number);
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    },
+
+    formatDate(date) {
+      return date.toLocaleDateString("pt-BR", {
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      });
+    },
+
+    formatDateShort(date) {
+      return date.toLocaleDateString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit"
+      });
+    },
+
+    getStartOfWeek(date) {
+      const d = new Date(date);
+      const day = d.getDay(); // 0 = Dom, 1 = Seg, ..., 6 = Sab
+      d.setDate(d.getDate() - day);
+      d.setHours(0, 0, 0, 0);
+      return d;
+    },
+
+    addDays(date, days) {
+      const result = new Date(date);
+      result.setDate(result.getDate() + days);
+      return result;
+    },
+
+    isSameDay(a, b) {
+      const d1 = new Date(a);
+      const d2 = new Date(b);
+      return (
+        d1.getFullYear() === d2.getFullYear() &&
+        d1.getMonth() === d2.getMonth() &&
+        d1.getDate() === d2.getDate()
+      );
+    },
+
+    generateUID() {
+      return "ev_" + Date.now().toString(36) + Math.random().toString(36).substring(2, 8);
+    },
+
+    escapeHTML(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    },
+
+    getBimesterForDate(date) {
+      const year = date.getFullYear();
+      const bimesters = CP.config.getBimesters(year);
+      const targetISO = this.toISO(date);
+      return bimesters.find(b => {
+        const startISO = this.toISO(b.start);
+        const endISO = this.toISO(b.end);
+        return targetISO >= startISO && targetISO <= endISO;
+      }) || null;
+    },
+
+    getBimesterForMonth(year, month) {
+      switch (month) {
+        case 1: // Fevereiro
+        case 2: // Março
+        case 3: // Abril
+          return "1";
+        case 4: // Maio
+        case 5: // Junho
+          return "2";
+        case 6: // Julho
+        case 7: // Agosto
+        case 8: // Setembro
+          return "3";
+        case 9:  // Outubro
+        case 10: // Novembro
+        case 11: // Dezembro
+          return "4";
+        default:
+          return null; // Janeiro (recesso escolar)
+      }
+    },
+
+    getBimesterNumber(date) {
+      if (!date) return null;
+      const bim = this.getBimesterForDate(date);
+      if (bim) return String(bim.n);
+      return this.getBimesterForMonth(date.getFullYear(), date.getMonth());
+    },
+
+    formatDeadlineDate(ev) {
+      const start = this.parseISO(ev.dateStart);
+      const end = this.parseISO(ev.dateEnd || ev.dateStart);
+      let text = start.toLocaleDateString("pt-BR");
+
+      if (!this.isSameDay(start, end)) {
+        text += " até " + end.toLocaleDateString("pt-BR");
+      }
+
+      return text;
+    },
+
+    formatEventDate(ev) {
+      const start = this.parseISO(ev.dateStart);
+      const end = this.parseISO(ev.dateEnd || ev.dateStart);
+      let text = start.toLocaleDateString("pt-BR");
+
+      if (!this.isSameDay(start, end)) {
+        text += " até " + end.toLocaleDateString("pt-BR");
+      }
+
+      if (!ev.allDay && ev.timeStart) {
+        text += " • " + ev.timeStart;
+        if (ev.timeEnd) {
+          text += "–" + ev.timeEnd;
+        }
+      } else {
+        text += " • Dia todo";
+      }
+
+      return text;
+    }
+  },
+
+  /* =========================================================
+     ARMAZENAMENTO E DADOS INICIAIS
+  ========================================================= */
+  storage: {
+    STORAGE_KEY: "cp_pedagogico_events_v5",
+    THEME_KEY: "cp_pedagogico_theme",
+
+    async loadEvents() {
+      // 1. Dados embutidos diretamente no código (independente de servidor / Node.js)
+      if (typeof CALENDAR_EVENTS_DATA !== "undefined" && Array.isArray(CALENDAR_EVENTS_DATA) && CALENDAR_EVENTS_DATA.length) {
+        return CALENDAR_EVENTS_DATA.map(ev => ({
+          ...ev,
+          title: (ev.title || "").replace(/^Prazo:\s*/i, "")
+        }));
+      }
+
+      // 2. Tenta carregar do servidor (events.json) se estiver rodando com server
+      try {
+        const res = await fetch('/api/events');
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length) {
+            return data.map(ev => ({
+              ...ev,
+              title: (ev.title || "").replace(/^Prazo:\s*/i, "")
+            }));
+          }
+        }
+      } catch (err) { }
+
+      return [];
+    },
+
+    saveEvents(events) {
+      // Salva no servidor (events.json)
+      fetch('/api/events', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(events)
+      }).catch(err => console.warn("Nao foi possivel salvar no servidor:", err.message));
+
+      // Salva tambem no localStorage como backup local
+      try {
+        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(events));
+      } catch (e) { }
+    },
+
+    generateSampleEvents() {
+      const today = new Date();
+      const year = today.getFullYear();
+      const month = today.getMonth();
+      const u = CP.utils;
+
+      // Garante dia válido dentro do mês atual
+      const lastDayOfMonth = new Date(year, month + 1, 0).getDate();
+
+      const makeEv = (day, category, title, location, description, timeStart, timeEnd, allDay = false) => {
+        const validDay = Math.min(Math.max(day, 1), lastDayOfMonth);
+        const d = new Date(year, month, validDay);
+        return {
+          id: u.generateUID(),
+          title: title.replace(/^Prazo:\s*/i, ""),
+          category,
+          dateStart: u.toISO(d),
+          dateEnd: u.toISO(d),
+          allDay,
+          timeStart: allDay ? "" : timeStart,
+          timeEnd: allDay ? "" : timeEnd,
+          location: location || "Secretaria / Coordenação",
+          description: description || "",
+          audience: "Professores e Funcionários",
+          color: CP.config.categories[category]?.color || "#0d9488"
+        };
+      };
+
+      return [
+        makeEv(6, "prova", "Semana de Avaliações Bimestrais", "Salas de Aula", "Aplicação das avaliações formais do bimestre.", "07:30", "11:30"),
+        makeEv(18, "trabalho", "Entrega do Projeto Interdisciplinar", "Secretaria Escolar", "Recebimento dos relatórios das turmas do Fundamental e Médio.", "08:00", "12:00"),
+        makeEv(21, "conselho", "Reunião de Pais e Mestres", "Pátio e Salas de Aula", "Apresentação dos boletins e atendimento individual às famílias.", "18:00", "20:30"),
+        makeEv(25, "feriado", "Recesso Escolar / Feriado Municipal", "—", "Sem expediente pedagógico presencial.", "", "", true),
+        makeEv(lastDayOfMonth, "conselho", "Conselho de Classe e Fechamento Bimestral", "Sala dos Professores", "Análise do desempenho dos estudantes, fechamento de notas e deliberação de intervenções pedagógicas.", "13:30", "17:00")
+      ];
+    }
+  },
+
+  /* =========================================================
+     ESTADO DA APLICAÇÃO
+  ========================================================= */
+  state: {
+    events: [],
+    view: "month", // "month" ou "year"
+    refDate: new Date(),
+    searchQuery: "",
+    selectedBimester: "all", // "all", "jan", "1", "2", "3", "4"
+    editingEventId: null,
+    selectedEventId: null,
+    selectedDay: null,
+    selectedColor: "#dc2626",
+
+    getFilteredEvents() {
+      const q = this.searchQuery.trim().toLowerCase();
+      if (!q) return this.events;
+
+      return this.events.filter(ev => {
+        const cat = CP.config.categories[ev.category];
+        const haystack = (
+          (ev.title || "") + " " +
+          (cat?.label || "") + " " +
+          (ev.location || "") + " " +
+          (ev.description || "") + " " +
+          (ev.audience || "")
+        ).toLowerCase();
+        return haystack.includes(q);
+      });
+    },
+
+    getEventsOnDate(date, eventList = null) {
+      const list = eventList || this.getFilteredEvents();
+      const iso = CP.utils.toISO(date);
+
+      return list.filter(ev => {
+        const end = ev.dateEnd || ev.dateStart;
+        return iso >= ev.dateStart && iso <= end;
+      });
+    }
+  },
+
+  /* =========================================================
+     VISUALIZAÇÕES (MÊS / ANO)
+  ========================================================= */
+  views: {
+    month: {
+      render(container, eventsList) {
+        const ref = CP.state.refDate;
+        const year = ref.getFullYear();
+        const month = ref.getMonth();
+
+        const firstDay = new Date(year, month, 1);
+        const gridStart = CP.utils.getStartOfWeek(firstDay);
+        const today = new Date();
+        const meta = CP.config.monthMeta[month] || { daysLetivos: 0, notes: "" };
+
+        let html = `
+          <div class="weekday-header-row">
+            ${CP.config.weekdaysShort
+            .map(day => `<div class="weekday-header-cell">${day}</div>`)
+            .join("")}
+          </div>
+          <div class="month-grid">
+        `;
+
+        for (let i = 0; i < 42; i++) {
+          const date = CP.utils.addDays(gridStart, i);
+          const outside = date.getMonth() !== month;
+          const isToday = CP.utils.isSameDay(date, today);
+          const events = CP.state.getEventsOnDate(date, eventsList);
+          const visible = events.slice(0, 3);
+          const hidden = events.length - visible.length;
+          const iso = CP.utils.toISO(date);
+
+          html += `
+            <div
+              class="month-day-cell ${outside ? "outside-month" : ""} ${isToday ? "is-today" : ""}"
+              data-date="${iso}"
+              id="day-cell-${iso}"
+            >
+              <div class="month-day-header">
+                <span class="day-number-badge">${date.getDate()}</span>
+                <button
+                  class="quick-add-btn"
+                  data-action="quick-add"
+                  data-date="${iso}"
+                  title="Novo registro nesta data"
+                >
+                  +
+                </button>
+              </div>
+
+              <div class="events-stack">
+                ${visible.map(ev => this.renderEventChip(ev)).join("")}
+                ${hidden > 0
+              ? `<div class="more-events-indicator" data-action="view-day-events" data-date="${iso}">
+                        +${hidden} mais
+                       </div>`
+              : ""
+            }
+              </div>
+            </div>
+          `;
+        }
+
+        html += `</div>`;
+        container.innerHTML = html;
+      },
+
+      renderEventChip(ev) {
+        const cat = CP.config.categories[ev.category] || {
+          label: "Evento",
+          color: "#ea580c"
+        };
+        const color = ev.color || cat.color;
+
+        return `
+          <div
+            class="event-chip-item"
+            data-event-id="${ev.id}"
+            style="border-left-color:${color};"
+            title="${CP.utils.escapeHTML(ev.title)}"
+          >
+            <span class="truncate">${CP.utils.escapeHTML(ev.title)}</span>
+          </div>
+        `;
+      }
+    },
+
+    year: {
+      render(container, eventsList) {
+        const year = CP.state.refDate.getFullYear();
+
+        let html = `
+          <div class="year-view">
+            <div class="year-view-header">
+              <h2 class="year-title">Calendário Escolar — ${year}</h2>
+            </div>
+            <div class="year-months-grid">
+        `;
+
+        for (let month = 0; month < 12; month++) {
+          html += this.renderMiniMonth(year, month, eventsList);
+        }
+
+        html += `
+            </div>
+          </div>
+        `;
+
+        container.innerHTML = html;
+      },
+
+      renderMiniMonth(year, month, eventsList) {
+        const first = new Date(year, month, 1);
+        const start = CP.utils.getStartOfWeek(first);
+        const today = new Date();
+
+        let html = `
+          <div class="mini-month" data-month="${month}">
+            <div class="mini-month-header">
+              ${CP.config.monthsFull[month]}
+            </div>
+            <div class="mini-weekdays">
+              ${CP.config.weekdaysShort
+            .map(day => `<span>${day.substring(0, 1)}</span>`)
+            .join("")}
+            </div>
+            <div class="mini-days">
+        `;
+
+        for (let i = 0; i < 42; i++) {
+          const date = CP.utils.addDays(start, i);
+
+          if (date.getMonth() !== month) {
+            html += `<div class="mini-day"></div>`;
+            continue;
+          }
+
+          const events = CP.state.getEventsOnDate(date, eventsList);
+          const isToday = CP.utils.isSameDay(date, today);
+
+          let dotsHtml = "";
+          let titleText = "";
+          let bgStyle = "";
+
+          if (events.length > 0) {
+            titleText = events.map(e => e.title).join(" | ");
+            // Se houver um evento prioritário (ex: feriado, férias, etc.), podemos colorir suavemente a célula ou renderizar dots
+            const primaryEv = events[0];
+            const cat = CP.config.categories[primaryEv.category] || { color: primaryEv.color || "#5c93c4" };
+            const mainColor = primaryEv.color || cat.color;
+
+            // Pontinhos coloridos para diferenciar as categorias dos eventos do dia
+            const dots = events.slice(0, 3).map(ev => {
+              const c = ev.color || CP.config.categories[ev.category]?.color || "#5c93c4";
+              return `<span class="mini-day-dot" style="background-color:${c};"></span>`;
+            }).join("");
+
+            dotsHtml = `<div class="mini-day-dots-container">${dots}</div>`;
+            if (!isToday) {
+              bgStyle = `style="background: ${mainColor}18; color: ${mainColor}; font-weight: 800;"`;
+            }
+          }
+
+          html += `
+            <div
+              class="mini-day ${events.length ? "has-events" : ""} ${isToday ? "is-today" : ""}"
+              data-date="${CP.utils.toISO(date)}"
+              title="${CP.utils.escapeHTML(titleText)}"
+              ${bgStyle}
+            >
+              <span class="mini-day-number">${date.getDate()}</span>
+              ${dotsHtml}
+            </div>
+          `;
+        }
+
+        html += `
+            </div>
+          </div>
+        `;
+
+        return html;
+      }
+    }
+  },
+
+  /* =========================================================
+     LÓGICA PRINCIPAL (APP)
+  ========================================================= */
+  app: {
+    async init() {
+      CP.state.events = await CP.storage.loadEvents();
+      // Inicia na data atual real
+      const today = new Date();
+      CP.state.refDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const currentBim = CP.utils.getBimesterForDate(today);
+      CP.state.selectedBimester = currentBim
+        ? String(currentBim.n)
+        : (CP.utils.getBimesterForMonth(today.getFullYear(), today.getMonth()) || "1");
+      this.initTheme();
+      this.initCategoriesLegend();
+      this.initBimesterButtons();
+      this.initCategoryForm();
+      this.bindEvents();
+      this.renderAll();
+    },
+
+    /* =======================================================
+       TEMA
+    ======================================================== */
+    initTheme() {
+      const saved = localStorage.getItem(CP.storage.THEME_KEY) || "light";
+      document.documentElement.setAttribute("data-theme", saved);
+      this.updateThemeButton(saved);
+    },
+
+    applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      try { localStorage.setItem(CP.storage.THEME_KEY, theme); } catch (e) { }
+      this.updateThemeButton(theme);
+    },
+
+    updateThemeButton(theme) {
+      const label = document.getElementById("themeToggleLabel");
+      if (label) label.textContent = theme === "dark" ? "Modo Claro" : "Modo Escuro";
+    },
+
+    /* =======================================================
+       LEGENDA DE CATEGORIAS (PARTE INFERIOR)
+    ======================================================== */
+    initCategoriesLegend() {
+      const container = document.getElementById("calendarCategoriesLegend");
+      if (!container) return;
+
+      container.innerHTML = "";
+
+      Object.entries(CP.config.categories).forEach(([key, meta]) => {
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        item.innerHTML = `
+          <span class="legend-dot" style="background-color:${meta.color};"></span>
+          <span>${meta.label}</span>
+        `;
+        container.appendChild(item);
+      });
+    },
+
+    /* =======================================================
+       BOTÕES DE NAVEGAÇÃO POR PERÍODO / BIMESTRE
+    ======================================================== */
+    initBimesterButtons() {
+      const container = document.getElementById("bimesterButtonsContainer");
+      if (!container) return;
+
+      const today = new Date();
+      const year = CP.state.refDate.getFullYear();
+      this._bimesterButtonsYear = year;
+      const bimesters = CP.config.getBimesters(year);
+      const currentBim = CP.utils.getBimesterForDate(today);
+      const currentBimLabel = currentBim ? currentBim.label : "Recesso / Férias";
+
+      container.innerHTML = `
+        <!-- Botão 1: Atual (Hoje) -->
+        <button
+          type="button"
+          class="bimester-btn ${CP.state.selectedBimester === "atual" ? "active" : ""}"
+          data-bimester="atual"
+          title="Ir para a data atual de hoje"
+          id="bimBtn_atual"
+        >
+          <span>Atual (Hoje)</span>
+          <span class="bim-dates">${currentBimLabel}</span>
+        </button>
+
+        <!-- Botão 2: 1º Bimestre -->
+        <button
+          type="button"
+          class="bimester-btn ${CP.state.selectedBimester === "1" ? "active" : ""}"
+          data-bimester="1"
+          id="bimBtn_1"
+        >
+          <span>1º Bimestre</span>
+          <span class="bim-dates">${CP.utils.formatDateShort(bimesters[0].start)} – ${CP.utils.formatDateShort(bimesters[0].end)}</span>
+        </button>
+
+        <!-- Botão 3: 2º Bimestre -->
+        <button
+          type="button"
+          class="bimester-btn ${CP.state.selectedBimester === "2" ? "active" : ""}"
+          data-bimester="2"
+          id="bimBtn_2"
+        >
+          <span>2º Bimestre</span>
+          <span class="bim-dates">${CP.utils.formatDateShort(bimesters[1].start)} – ${CP.utils.formatDateShort(bimesters[1].end)}</span>
+        </button>
+
+        <!-- Botão 4: 3º Bimestre -->
+        <button
+          type="button"
+          class="bimester-btn ${CP.state.selectedBimester === "3" ? "active" : ""}"
+          data-bimester="3"
+          id="bimBtn_3"
+        >
+          <span>3º Bimestre</span>
+          <span class="bim-dates">${CP.utils.formatDateShort(bimesters[2].start)} – ${CP.utils.formatDateShort(bimesters[2].end)}</span>
+        </button>
+
+        <!-- Botão 5: 4º Bimestre -->
+        <button
+          type="button"
+          class="bimester-btn ${CP.state.selectedBimester === "4" ? "active" : ""}"
+          data-bimester="4"
+          id="bimBtn_4"
+        >
+          <span>4º Bimestre</span>
+          <span class="bim-dates">${CP.utils.formatDateShort(bimesters[3].start)} – ${CP.utils.formatDateShort(bimesters[3].end)}</span>
+        </button>
+      `;
+
+      container.querySelectorAll(".bimester-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const bim = btn.dataset.bimester;
+          this.selectBimester(bim);
+        });
+      });
+    },
+
+    selectBimester(bim) {
+      const year = CP.state.refDate.getFullYear();
+      const bimesters = CP.config.getBimesters(year);
+
+      if (bim === "atual") {
+        CP.state.selectedBimester = "atual";
+        const today = new Date();
+        const currentBim = CP.utils.getBimesterForDate(today);
+        CP.state.refDate = new Date(today);
+        CP.state.view = "month";
+        this.showToast(currentBim ? `Hoje: ${currentBim.label}` : "Exibindo data atual");
+      } else {
+        CP.state.selectedBimester = bim;
+        const targetBim = bimesters.find(b => String(b.n) === String(bim));
+        if (targetBim) {
+          CP.state.refDate = new Date(targetBim.start);
+          CP.state.view = "month";
+          this.showToast(`Exibindo: ${targetBim.label}`);
+        }
+      }
+
+      this.renderAll();
+
+      if (bim === "atual") {
+        setTimeout(() => this.scrollToToday(), 100);
+      }
+    },
+
+    scrollToToday() {
+      const todayISO = CP.utils.toISO(new Date());
+      let el = document.getElementById(`day-cell-${todayISO}`);
+      if (!el) {
+        el = document.querySelector(`.month-day-cell.is-today, .mini-day.is-today`);
+      }
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.add("today-pulse");
+        setTimeout(() => el.classList.remove("today-pulse"), 2000);
+      }
+    },
+
+    /* =======================================================
+       FORMULÁRIO DE CATEGORIAS & PALETA
+    ======================================================== */
+    initCategoryForm() {
+      const select = document.getElementById("form_category");
+      if (!select) return;
+
+      select.innerHTML = "";
+      Object.entries(CP.config.categories).forEach(([key, meta]) => {
+        const option = document.createElement("option");
+        option.value = key;
+        option.textContent = meta.label;
+        select.appendChild(option);
+      });
+
+      const palette = document.getElementById("form_colorSwatchesContainer");
+      if (!palette) return;
+
+      const colors = [
+        "#dc2626", "#7c3aed", "#ec4899", "#16a34a",
+        "#5c93c4", "#eab308", "#6b7280", "#ea580c"
+      ];
+
+      palette.innerHTML = "";
+      colors.forEach(color => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "color-swatch" + (color === CP.state.selectedColor ? " selected" : "");
+        button.style.background = color;
+        button.dataset.color = color;
+
+        button.addEventListener("click", () => {
+          CP.state.selectedColor = color;
+          palette.querySelectorAll(".color-swatch").forEach(el => {
+            el.classList.toggle("selected", el === button);
+          });
+        });
+
+        palette.appendChild(button);
+      });
+    },
+
+    /* =======================================================
+       EVENT LISTENERS GERAIS
+    ======================================================== */
+    bindEvents() {
+      // Botão Flutuante (FAB)
+      const fabBtn = document.getElementById("fabAddEventBtn");
+      if (fabBtn) fabBtn.addEventListener("click", () => this.openEventForm());
+
+      // Botão de Tema
+      const themeBtn = document.getElementById("themeToggleBtn");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const current = document.documentElement.getAttribute("data-theme") || "light";
+          this.applyTheme(current === "dark" ? "light" : "dark");
+        });
+      }
+
+      // Navegação de Mês
+      const prevMonthBtn = document.getElementById("calendarPrevMonthBtn");
+      if (prevMonthBtn) prevMonthBtn.addEventListener("click", () => this.navigateMonth(-1));
+
+      const nextMonthBtn = document.getElementById("calendarNextMonthBtn");
+      if (nextMonthBtn) nextMonthBtn.addEventListener("click", () => this.navigateMonth(1));
+
+      // Seletor de Visão (Mês / Ano)
+      const viewSwitcher = document.getElementById("calendarViewSwitcher");
+      if (viewSwitcher) {
+        viewSwitcher.querySelectorAll(".view-tab-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            CP.state.view = btn.dataset.view;
+            this.renderAll();
+          });
+        });
+      }
+
+      // Ações dentro do Calendário
+      const calContainer = document.getElementById("calendarActiveViewContainer");
+      if (calContainer) {
+        calContainer.addEventListener("click", e => {
+          const chip = e.target.closest(".event-chip-item");
+          if (chip) {
+            e.stopPropagation();
+            this.openEventDetails(chip.dataset.eventId);
+            return;
+          }
+
+          const moreBtn = e.target.closest("[data-action='view-day-events']");
+          if (moreBtn) {
+            e.stopPropagation();
+            this.openDayEventsModal(moreBtn.dataset.date);
+            return;
+          }
+
+          // Clique na Visão Anual para ir para o Mês clicado
+          const miniDay = e.target.closest(".mini-day[data-date]");
+          const miniMonth = e.target.closest(".mini-month");
+
+          if (CP.state.view === "year" && (miniDay || miniMonth)) {
+            if (miniDay) {
+              const d = CP.utils.parseISO(miniDay.dataset.date);
+              if (d) CP.state.refDate = d;
+            } else if (miniMonth) {
+              const m = parseInt(miniMonth.dataset.month, 10);
+              CP.state.refDate = new Date(CP.state.refDate.getFullYear(), m, 1);
+            }
+            CP.state.view = "month";
+
+            // Sincroniza o bimestre com o mês clicado
+            CP.state.selectedBimester = CP.utils.getBimesterForMonth(CP.state.refDate.getFullYear(), CP.state.refDate.getMonth()) || "";
+
+            this.renderAll();
+            return;
+          }
+        });
+      }
+
+      // Salvar Formulário
+      const saveBtn = document.getElementById("saveEventFormBtn");
+      if (saveBtn) {
+        saveBtn.addEventListener("click", () => this.saveEventFromForm());
+      }
+
+      // Excluir e Editar dos Detalhes
+      const deleteBtn = document.getElementById("deleteFromDetailsBtn");
+      if (deleteBtn) {
+        deleteBtn.addEventListener("click", () => {
+          if (CP.state.selectedEventId) {
+            this.deleteEvent(CP.state.selectedEventId);
+            this.closeModal("eventDetailsModalOverlay");
+          }
+        });
+      }
+
+      const editBtn = document.getElementById("editFromDetailsBtn");
+      if (editBtn) {
+        editBtn.addEventListener("click", () => {
+          const id = CP.state.selectedEventId;
+          this.closeModal("eventDetailsModalOverlay");
+          this.openEventForm(null, id);
+        });
+      }
+
+      // Modal de Eventos do Dia — Adicionar
+      const dayAddBtn = document.getElementById("dayEventsModalAddBtn");
+      if (dayAddBtn) {
+        dayAddBtn.addEventListener("click", () => {
+          const date = CP.state.selectedDay;
+          this.closeModal("dayEventsModalOverlay");
+          this.openEventForm(date);
+        });
+      }
+
+      // Fechar modais
+      document.querySelectorAll("[data-close-modal]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const modal = btn.closest(".modal-overlay-backdrop");
+          if (modal) modal.classList.remove("open");
+        });
+      });
+
+      document.querySelectorAll(".modal-overlay-backdrop").forEach(modal => {
+        modal.addEventListener("click", e => {
+          if (e.target === modal) {
+            modal.classList.remove("open");
+          }
+        });
+      });
+
+      // Busca por texto
+      const searchInput = document.getElementById("mainSearchInput");
+      if (searchInput) {
+        searchInput.addEventListener("input", () => {
+          CP.state.searchQuery = searchInput.value;
+          this.renderAll();
+        });
+      }
+
+      // Botão de Backup / Impressão no Topo
+      const topSettingsBtn = document.getElementById("topSettingsBtn");
+      if (topSettingsBtn) topSettingsBtn.addEventListener("click", () => this.openSettingsModal());
+
+      // Ações do Modal de Backup
+      const exportBtn = document.getElementById("exportDataBtn");
+      if (exportBtn) exportBtn.addEventListener("click", () => this.exportData());
+
+      const importInput = document.getElementById("importDataInput");
+      if (importInput) importInput.addEventListener("change", e => this.importData(e));
+
+      const printBtn = document.getElementById("printCalendarBtn");
+      if (printBtn) printBtn.addEventListener("click", () => this.printCalendar());
+
+      const resetBtn = document.getElementById("resetDataBtn");
+      if (resetBtn) resetBtn.addEventListener("click", () => this.resetData());
+
+      // Checkbox "Dia inteiro"
+      const allDayCheck = document.getElementById("form_allDay");
+      if (allDayCheck) {
+        allDayCheck.addEventListener("change", () => {
+          const timeGroup = document.getElementById("timeInputsGroup");
+          if (timeGroup) {
+            timeGroup.style.display = allDayCheck.checked ? "none" : "grid";
+          }
+        });
+      }
+    },
+
+    /* =======================================================
+       NAVEGAÇÃO
+    ======================================================== */
+    navigateMonth(delta) {
+      if (CP.state.view === "year") {
+        const nextYear = CP.state.refDate.getFullYear() + delta;
+        if (nextYear < 2026 || nextYear > 2027) return;
+        CP.state.refDate.setFullYear(nextYear);
+      } else {
+        const yr = CP.state.refDate.getFullYear();
+        const mo = CP.state.refDate.getMonth();
+        const dy = CP.state.refDate.getDate();
+        const daysInTarget = new Date(yr, mo + delta + 1, 0).getDate();
+        const targetDate = new Date(yr, mo + delta, Math.min(dy, daysInTarget));
+        if (targetDate.getFullYear() < 2026 || targetDate.getFullYear() > 2027) return;
+        CP.state.refDate = targetDate;
+        CP.state.selectedBimester =
+          CP.utils.getBimesterForMonth(CP.state.refDate.getFullYear(), CP.state.refDate.getMonth()) || "";
+      }
+      this.renderAll();
+    },
+
+    goToToday() {
+      const today = new Date();
+      CP.state.refDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      CP.state.view = "month";
+      CP.state.selectedBimester = "atual";
+      this.renderAll();
+      this.scrollToToday();
+    },
+
+    /* =======================================================
+       RENDERIZAÇÃO GERAL
+    ======================================================== */
+    renderAll() {
+      this.updateNavigationControls();
+      this.updateBimesterButtonsUI();
+
+      const container = document.getElementById("calendarActiveViewContainer");
+      if (!container) return;
+
+      const filteredEvents = CP.state.getFilteredEvents();
+
+      if (CP.state.view === "year") {
+        CP.views.year.render(container, filteredEvents);
+      } else {
+        CP.views.month.render(container, filteredEvents);
+      }
+
+      this.updateSidePanel();
+    },
+
+    updateNavigationControls() {
+      const ref = CP.state.refDate;
+      const monthIdx = ref.getMonth();
+      const year = ref.getFullYear();
+
+      const monthName = CP.config.monthsFull[monthIdx];
+      const prevMonthIdx = (monthIdx + 11) % 12;
+      const nextMonthIdx = (monthIdx + 1) % 12;
+
+      const titleEl = document.getElementById("currentPeriodTitle");
+      if (titleEl) {
+        titleEl.textContent = CP.state.view === "year" ? `Ano ${year}` : monthName;
+      }
+
+      const yearBadge = document.getElementById("currentPeriodYearBadge");
+      if (yearBadge) {
+        yearBadge.textContent = String(year);
+      }
+
+      const prevBtnLabel = document.getElementById("calendarPrevMonthLabel");
+      if (prevBtnLabel) {
+        prevBtnLabel.textContent = CP.state.view === "year" ? "Ano Anterior" : CP.config.monthsShort[prevMonthIdx];
+      }
+
+      const prevBtn = document.getElementById("calendarPrevMonthBtn");
+      if (prevBtn) {
+        const isAtMinLimit = CP.state.view === "year"
+          ? year <= 2026
+          : (year < 2026 || (year === 2026 && monthIdx === 0));
+        prevBtn.disabled = isAtMinLimit;
+        prevBtn.style.opacity = isAtMinLimit ? "0.4" : "";
+        prevBtn.style.pointerEvents = isAtMinLimit ? "none" : "";
+      }
+
+      const nextBtnLabel = document.getElementById("calendarNextMonthLabel");
+      if (nextBtnLabel) {
+        nextBtnLabel.textContent = CP.state.view === "year" ? "Próximo Ano" : CP.config.monthsShort[nextMonthIdx];
+      }
+
+      const nextBtn = document.getElementById("calendarNextMonthBtn");
+      if (nextBtn) {
+        const isAtMaxLimit = CP.state.view === "year"
+          ? year >= 2027
+          : (year > 2027 || (year === 2027 && monthIdx === 11));
+        nextBtn.disabled = isAtMaxLimit;
+        nextBtn.style.opacity = isAtMaxLimit ? "0.4" : "";
+        nextBtn.style.pointerEvents = isAtMaxLimit ? "none" : "";
+      }
+
+      // Sincroniza abas de visualização (Mês / Ano)
+      const viewSwitcher = document.getElementById("calendarViewSwitcher");
+      if (viewSwitcher) {
+        viewSwitcher.querySelectorAll(".view-tab-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.view === CP.state.view);
+        });
+      }
+    },
+
+    updateBimesterButtonsUI() {
+      const container = document.getElementById("bimesterButtonsContainer");
+      if (!container) return;
+
+      if (this._bimesterButtonsYear !== CP.state.refDate.getFullYear()) {
+        this.initBimesterButtons();
+      }
+
+      container.querySelectorAll(".bimester-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.bimester === CP.state.selectedBimester);
+      });
+    },
+
+    /* =======================================================
+       PAINEL LATERAL: ANDAMENTO & PRAZOS DA COORDENAÇÃO
+    ======================================================== */
+    updateSidePanel() {
+      const today = new Date();
+      const year = today.getFullYear();
+      const bimesters = CP.config.getBimesters(year);
+      const allEvents = CP.state.events;
+
+      // 1. Andamento do Ano Letivo
+      const progressContainer = document.getElementById("bimesterProgressContainer");
+      if (progressContainer) {
+        const todayTime = today.getTime();
+        let progressHTML = `<div class="panel-content">`;
+
+        bimesters.forEach(b => {
+          const startTime = b.start.getTime();
+          const endTime = b.end.getTime();
+          let pct = 0;
+          let statusText = "";
+
+          if (todayTime < startTime) {
+            pct = 0;
+            statusText = "A iniciar";
+          } else if (todayTime > endTime) {
+            pct = 100;
+            statusText = "Concluído";
+          } else {
+            const total = endTime - startTime;
+            const current = todayTime - startTime;
+            pct = Math.min(Math.max(Math.round((current / total) * 100), 0), 100);
+            statusText = `${pct}% concluído`;
+          }
+
+          progressHTML += `
+            <div class="progress-item">
+              <div class="progress-top">
+                <strong>${b.label}</strong>
+                <span>${statusText}</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-bar" style="width:${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        });
+
+        progressHTML += `</div>`;
+        progressContainer.innerHTML = progressHTML;
+      }
+
+      // 2. Próximos Compromissos (Baseado rigorosamente no dia atual)
+      const deadlinesContainer = document.getElementById("coordinationDeadlinesListContainer");
+      if (deadlinesContainer) {
+        const todayISO = CP.utils.toISO(today);
+        const rawUpcoming = allEvents
+          .filter(ev => ev.category !== "letivo" && (ev.dateEnd || ev.dateStart) >= todayISO)
+          .sort((a, b) => a.dateStart.localeCompare(b.dateStart));
+
+        // Junta eventos contínuos com mesmo título e categoria
+        const mergedUpcoming = [];
+        for (const ev of rawUpcoming) {
+          const evEnd = ev.dateEnd || ev.dateStart;
+          const prev = mergedUpcoming.find(m => {
+            if (m.title !== ev.title || m.category !== ev.category) return false;
+            const prevEndDate = CP.utils.parseISO(m.dateEnd || m.dateStart);
+            const nextDayISO = CP.utils.toISO(CP.utils.addDays(prevEndDate, 1));
+            return ev.dateStart <= nextDayISO;
+          });
+          if (prev) {
+            const prevEnd = prev.dateEnd || prev.dateStart;
+            if (evEnd > prevEnd) prev.dateEnd = evEnd;
+          } else {
+            mergedUpcoming.push({ ...ev, dateEnd: evEnd });
+          }
+        }
+
+        const upcoming = mergedUpcoming.slice(0, 10);
+
+        if (upcoming.length === 0) {
+          deadlinesContainer.innerHTML = `<div class="empty-state">Nenhum compromisso agendado a partir de hoje.</div>`;
+        } else {
+          let html = "";
+          upcoming.forEach(ev => {
+            const cat = CP.config.categories[ev.category] || { label: "Evento", color: "#5c93c4" };
+            const isToday = ev.dateStart <= todayISO && (ev.dateEnd || ev.dateStart) >= todayISO;
+            const badge = isToday ? `<span class="deadline-live-chip">Hoje</span>` : "";
+
+            html += `
+              <div class="deadline-item" data-event-id="${ev.id}" style="border-left: 4px solid ${ev.color || cat.color};">
+                <div class="deadline-title-row">
+                  <span class="deadline-title">${CP.utils.escapeHTML(ev.title)}</span>
+                  ${badge}
+                </div>
+                <div class="deadline-meta">
+                  <span style="color:${ev.color || cat.color}; font-weight:700;">${cat.label}</span>
+                  <span>•</span>
+                  <span>${CP.utils.formatDeadlineDate(ev)}</span>
+                </div>
+              </div>
+            `;
+          });
+          deadlinesContainer.innerHTML = html;
+
+          deadlinesContainer.querySelectorAll(".deadline-item").forEach(item => {
+            item.addEventListener("click", () => this.openEventDetails(item.dataset.eventId));
+          });
+        }
+      }
+    },
+
+    /* =======================================================
+       FORMULÁRIO DE EVENTO
+    ======================================================== */
+    openEventForm(presetDate = null, eventId = null) {
+      CP.state.editingEventId = eventId;
+      const modal = document.getElementById("eventFormModalOverlay");
+      const titleEl = document.getElementById("eventFormModalTitle");
+      const timeGroup = document.getElementById("timeInputsGroup");
+
+      if (eventId) {
+        const ev = CP.state.events.find(e => e.id === eventId);
+        if (!ev) return;
+
+        if (titleEl) titleEl.textContent = "Editar Registro Pedagógico";
+
+        document.getElementById("form_title").value = ev.title || "";
+        document.getElementById("form_category").value = ev.category || "coordenacao";
+        document.getElementById("form_dateStart").value = ev.dateStart || "";
+        document.getElementById("form_dateEnd").value = ev.dateEnd || ev.dateStart || "";
+        document.getElementById("form_allDay").checked = !!ev.allDay;
+        document.getElementById("form_timeStart").value = ev.timeStart || "08:00";
+        document.getElementById("form_timeEnd").value = ev.timeEnd || "09:00";
+        document.getElementById("form_location").value = ev.location || "";
+        document.getElementById("form_audience").value = ev.audience || "Todos os Professores";
+        document.getElementById("form_description").value = ev.description || "";
+
+        CP.state.selectedColor = ev.color || CP.config.categories[ev.category]?.color || "#ea580c";
+
+        if (timeGroup) {
+          timeGroup.style.display = ev.allDay ? "none" : "grid";
+        }
+      } else {
+        if (titleEl) titleEl.textContent = "Novo Registro Pedagógico";
+
+        const defaultDate = presetDate || CP.utils.toISO(new Date());
+
+        document.getElementById("form_title").value = "";
+        document.getElementById("form_category").value = "coordenacao";
+        document.getElementById("form_dateStart").value = defaultDate;
+        document.getElementById("form_dateEnd").value = defaultDate;
+        document.getElementById("form_allDay").checked = false;
+        document.getElementById("form_timeStart").value = "08:00";
+        document.getElementById("form_timeEnd").value = "09:40";
+        document.getElementById("form_location").value = "Secretaria / Coordenação";
+        document.getElementById("form_audience").value = "Professores e Funcionários";
+        document.getElementById("form_description").value = "";
+
+        CP.state.selectedColor = CP.config.categories.coordenacao.color;
+
+        if (timeGroup) {
+          timeGroup.style.display = "grid";
+        }
+      }
+
+      const palette = document.getElementById("form_colorSwatchesContainer");
+      if (palette) {
+        palette.querySelectorAll(".color-swatch").forEach(el => {
+          el.classList.toggle("selected", el.dataset.color === CP.state.selectedColor);
+        });
+      }
+
+      if (modal) modal.classList.add("open");
+    },
+
+    saveEventFromForm() {
+      const title = document.getElementById("form_title").value.trim();
+      const category = document.getElementById("form_category").value;
+      const dateStart = document.getElementById("form_dateStart").value;
+      const dateEnd = document.getElementById("form_dateEnd").value || dateStart;
+      const allDay = document.getElementById("form_allDay").checked;
+      const timeStart = allDay ? "" : document.getElementById("form_timeStart").value;
+      const timeEnd = allDay ? "" : document.getElementById("form_timeEnd").value;
+      const location = document.getElementById("form_location").value.trim();
+      const audience = document.getElementById("form_audience").value.trim();
+      const description = document.getElementById("form_description").value.trim();
+      const color = CP.state.selectedColor;
+
+      if (!title) {
+        alert("Por favor, preencha o título do evento.");
+        document.getElementById("form_title").focus();
+        return;
+      }
+
+      if (!dateStart) {
+        alert("Por favor, informe a data de início.");
+        return;
+      }
+
+      if (CP.state.editingEventId) {
+        const idx = CP.state.events.findIndex(e => e.id === CP.state.editingEventId);
+        if (idx !== -1) {
+          CP.state.events[idx] = {
+            ...CP.state.events[idx],
+            title,
+            category,
+            dateStart,
+            dateEnd,
+            allDay,
+            timeStart,
+            timeEnd,
+            location,
+            audience,
+            description,
+            color
+          };
+          this.showToast("Informações atualizadas com sucesso");
+        }
+      } else {
+        const newEvent = {
+          id: CP.utils.generateUID(),
+          title,
+          category,
+          dateStart,
+          dateEnd,
+          allDay,
+          timeStart,
+          timeEnd,
+          location,
+          audience,
+          description,
+          color
+        };
+        CP.state.events.push(newEvent);
+        this.showToast("Registro adicionado ao calendário");
+      }
+
+      CP.storage.saveEvents(CP.state.events);
+      this.closeModal("eventFormModalOverlay");
+      this.renderAll();
+    },
+
+    /* =======================================================
+       DETALHES DO EVENTO
+    ======================================================== */
+    openEventDetails(eventId) {
+      const ev = CP.state.events.find(e => e.id === eventId);
+      if (!ev) return;
+
+      CP.state.selectedEventId = eventId;
+      const modal = document.getElementById("eventDetailsModalOverlay");
+      const content = document.getElementById("eventDetailsModalContent");
+
+      const cat = CP.config.categories[ev.category] || {
+        label: "Registro Geral",
+        color: "#ea580c"
+      };
+
+      if (content) {
+        content.innerHTML = `
+          <div class="details-grid">
+            <div class="detail-row">
+              <div class="detail-icon-box" style="background-color:${ev.color || cat.color};"></div>
+              <div>
+                <div class="detail-label">Título do Compromisso</div>
+                <div class="detail-value" style="font-size:16px; font-weight:800;">${CP.utils.escapeHTML(ev.title)}</div>
+              </div>
+            </div>
+
+            <div class="detail-row">
+              <div>
+                <div class="detail-label">Categoria</div>
+                <div class="detail-value">${cat.label}</div>
+              </div>
+            </div>
+
+            <div class="detail-row">
+              <div>
+                <div class="detail-label">Data e Horário</div>
+                <div class="detail-value">${CP.utils.formatEventDate(ev)}</div>
+              </div>
+            </div>
+
+            ${ev.location
+            ? `
+                  <div class="detail-row">
+                    <div>
+                      <div class="detail-label">Local</div>
+                      <div class="detail-value">${CP.utils.escapeHTML(ev.location)}</div>
+                    </div>
+                  </div>
+                `
+            : ""
+          }
+
+            ${ev.audience
+            ? `
+                  <div class="detail-row">
+                    <div>
+                      <div class="detail-label">Público Envolvido</div>
+                      <div class="detail-value">${CP.utils.escapeHTML(ev.audience)}</div>
+                    </div>
+                  </div>
+                `
+            : ""
+          }
+
+            ${ev.description
+            ? `
+                  <div class="detail-row">
+                    <div style="flex:1;">
+                      <div class="detail-label">Observações e Orientações</div>
+                      <div class="detail-description">${CP.utils.escapeHTML(ev.description)}</div>
+                    </div>
+                  </div>
+                `
+            : ""
+          }
+          </div>
+        `;
+      }
+
+      if (modal) modal.classList.add("open");
+    },
+
+    deleteEvent(eventId) {
+      if (!confirm("Deseja realmente remover este registro do calendário?")) {
+        return;
+      }
+
+      CP.state.events = CP.state.events.filter(e => e.id !== eventId);
+      CP.storage.saveEvents(CP.state.events);
+      this.showToast("Registro removido");
+      this.renderAll();
+    },
+
+    /* =======================================================
+       MODAL DE EVENTOS DO DIA
+    ======================================================== */
+    openDayEventsModal(dateStr) {
+      CP.state.selectedDay = dateStr;
+      const date = CP.utils.parseISO(dateStr);
+      const modal = document.getElementById("dayEventsModalOverlay");
+      const titleEl = document.getElementById("dayEventsModalTitle");
+      const content = document.getElementById("dayEventsModalContent");
+
+      if (titleEl) {
+        titleEl.textContent = `Compromissos de ${CP.utils.formatDate(date)}`;
+      }
+
+      const events = CP.state.getEventsOnDate(date);
+
+      if (content) {
+        if (events.length === 0) {
+          content.innerHTML = `<div class="empty-state">Nenhum evento registrado nesta data.</div>`;
+        } else {
+          let html = `<div style="display:flex; flex-direction:column; gap:8px;">`;
+          events.forEach(ev => {
+            const cat = CP.config.categories[ev.category] || { label: "Evento" };
+            html += `
+              <div
+                class="deadline-item"
+                data-event-id="${ev.id}"
+                style="border-radius:6px; border:1px solid var(--border-color); background:var(--bg-subtle);"
+              >
+                <div class="deadline-title">${CP.utils.escapeHTML(ev.title)}</div>
+                <div class="deadline-meta">
+                  <span class="deadline-tag">${cat.label}</span>
+                  <span>${CP.utils.formatEventDate(ev)}</span>
+                </div>
+              </div>
+            `;
+          });
+          html += `</div>`;
+          content.innerHTML = html;
+
+          content.querySelectorAll(".deadline-item").forEach(item => {
+            item.addEventListener("click", () => {
+              this.closeModal("dayEventsModalOverlay");
+              this.openEventDetails(item.dataset.eventId);
+            });
+          });
+        }
+      }
+
+      if (modal) modal.classList.add("open");
+    },
+
+    /* =======================================================
+       BACKUP & IMPRESSÃO
+    ======================================================== */
+    openSettingsModal() {
+      const modal = document.getElementById("settingsModalOverlay");
+      if (modal) modal.classList.add("open");
+    },
+
+    closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) modal.classList.remove("open");
+    },
+
+    exportData() {
+      const dataStr = JSON.stringify(CP.state.events, null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `calendario_pedagogico_${CP.utils.toISO(new Date())}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      this.showToast("Cópia de segurança exportada");
+    },
+
+    importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed)) {
+            CP.state.events = parsed;
+            CP.storage.saveEvents(parsed);
+            this.renderAll();
+            this.closeModal("settingsModalOverlay");
+            this.showToast("Dados restaurados com sucesso");
+          } else {
+            alert("O arquivo selecionado não contém um formato de dados válido.");
+          }
+        } catch (err) {
+          alert("Erro ao ler o arquivo JSON: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    },
+
+    resetData() {
+      if (confirm("Deseja substituir todos os dados pelos exemplos padrão da escola?")) {
+        CP.state.events = CP.storage.generateSampleEvents();
+        CP.storage.saveEvents(CP.state.events);
+        this.renderAll();
+        this.closeModal("settingsModalOverlay");
+        this.showToast("Dados de exemplo restaurados");
+      }
+    },
+
+    printCalendar() {
+      window.print();
+    },
+
+    showToast(message) {
+      const toast = document.getElementById("appToastNotification");
+      if (!toast) return;
+
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      if (this._toastTimer) clearTimeout(this._toastTimer);
+      this._toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3000);
+    }
+  }
+};
+
+// Inicialização
+document.addEventListener("DOMContentLoaded", () => {
+  CP.app.init();
+});
+
+    </script>
+
+</body>
+
+</html>

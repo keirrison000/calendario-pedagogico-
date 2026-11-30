@@ -79,30 +79,59 @@ const CP = {
     ],
 
     getBimesters(year) {
+      if (year === 2027) {
+        return [
+          {
+            n: 1,
+            label: "1º Bimestre",
+            start: new Date(2027, 1, 11, 0, 0, 0),       // 11/02/2027
+            end: new Date(2027, 3, 23, 23, 59, 59, 999)  // 23/04/2027
+          },
+          {
+            n: 2,
+            label: "2º Bimestre",
+            start: new Date(2027, 3, 26, 0, 0, 0),       // 26/04/2027
+            end: new Date(2027, 6, 6, 23, 59, 59, 999)   // 06/07/2027
+          },
+          {
+            n: 3,
+            label: "3º Bimestre",
+            start: new Date(2027, 6, 26, 0, 0, 0),       // 26/07/2027
+            end: new Date(2027, 9, 5, 23, 59, 59, 999)   // 05/10/2027
+          },
+          {
+            n: 4,
+            label: "4º Bimestre",
+            start: new Date(2027, 9, 6, 0, 0, 0),        // 06/10/2027
+            end: new Date(2027, 11, 22, 23, 59, 59, 999) // 22/12/2027
+          }
+        ];
+      }
+
       return [
         {
           n: 1,
           label: "1º Bimestre",
-          start: new Date(year, 1, 4),  // 04/02/2026
-          end: new Date(year, 3, 22)    // 22/04/2026
+          start: new Date(year, 1, 4, 0, 0, 0),        // 04/02/2026
+          end: new Date(year, 3, 22, 23, 59, 59, 999)  // 22/04/2026
         },
         {
           n: 2,
           label: "2º Bimestre",
-          start: new Date(year, 3, 23), // 23/04/2026
-          end: new Date(year, 6, 6)     // 06/07/2026
+          start: new Date(year, 3, 23, 0, 0, 0),       // 23/04/2026
+          end: new Date(year, 6, 6, 23, 59, 59, 999)   // 06/07/2026
         },
         {
           n: 3,
           label: "3º Bimestre",
-          start: new Date(year, 6, 24), // 24/07/2026
-          end: new Date(year, 9, 2)     // 02/10/2026
+          start: new Date(year, 6, 24, 0, 0, 0),       // 24/07/2026
+          end: new Date(year, 9, 2, 23, 59, 59, 999)   // 02/10/2026
         },
         {
           n: 4,
           label: "4º Bimestre",
-          start: new Date(year, 9, 5),  // 05/10/2026
-          end: new Date(year, 11, 18)   // 18/12/2026
+          start: new Date(year, 9, 5, 0, 0, 0),        // 05/10/2026
+          end: new Date(year, 11, 18, 23, 59, 59, 999) // 18/12/2026
         }
       ];
     }
@@ -645,6 +674,7 @@ const CP = {
 
       const today = new Date();
       const year = CP.state.refDate.getFullYear();
+      this._bimesterButtonsYear = year;
       const bimesters = CP.config.getBimesters(year);
       const currentBim = CP.utils.getBimesterForDate(today);
       const currentBimLabel = currentBim ? currentBim.label : "Recesso / Férias";
@@ -969,13 +999,17 @@ const CP = {
     ======================================================== */
     navigateMonth(delta) {
       if (CP.state.view === "year") {
-        CP.state.refDate.setFullYear(CP.state.refDate.getFullYear() + delta);
+        const nextYear = CP.state.refDate.getFullYear() + delta;
+        if (nextYear < 2026 || nextYear > 2027) return;
+        CP.state.refDate.setFullYear(nextYear);
       } else {
         const yr = CP.state.refDate.getFullYear();
         const mo = CP.state.refDate.getMonth();
         const dy = CP.state.refDate.getDate();
         const daysInTarget = new Date(yr, mo + delta + 1, 0).getDate();
-        CP.state.refDate = new Date(yr, mo + delta, Math.min(dy, daysInTarget));
+        const targetDate = new Date(yr, mo + delta, Math.min(dy, daysInTarget));
+        if (targetDate.getFullYear() < 2026 || targetDate.getFullYear() > 2027) return;
+        CP.state.refDate = targetDate;
         CP.state.selectedBimester =
           CP.utils.getBimesterForMonth(CP.state.refDate.getFullYear(), CP.state.refDate.getMonth()) || "";
       }
@@ -1036,9 +1070,29 @@ const CP = {
         prevBtnLabel.textContent = CP.state.view === "year" ? "Ano Anterior" : CP.config.monthsShort[prevMonthIdx];
       }
 
+      const prevBtn = document.getElementById("calendarPrevMonthBtn");
+      if (prevBtn) {
+        const isAtMinLimit = CP.state.view === "year"
+          ? year <= 2026
+          : (year < 2026 || (year === 2026 && monthIdx === 0));
+        prevBtn.disabled = isAtMinLimit;
+        prevBtn.style.opacity = isAtMinLimit ? "0.4" : "";
+        prevBtn.style.pointerEvents = isAtMinLimit ? "none" : "";
+      }
+
       const nextBtnLabel = document.getElementById("calendarNextMonthLabel");
       if (nextBtnLabel) {
         nextBtnLabel.textContent = CP.state.view === "year" ? "Próximo Ano" : CP.config.monthsShort[nextMonthIdx];
+      }
+
+      const nextBtn = document.getElementById("calendarNextMonthBtn");
+      if (nextBtn) {
+        const isAtMaxLimit = CP.state.view === "year"
+          ? year >= 2027
+          : (year > 2027 || (year === 2027 && monthIdx === 11));
+        nextBtn.disabled = isAtMaxLimit;
+        nextBtn.style.opacity = isAtMaxLimit ? "0.4" : "";
+        nextBtn.style.pointerEvents = isAtMaxLimit ? "none" : "";
       }
 
       // Sincroniza abas de visualização (Mês / Ano)
@@ -1053,6 +1107,10 @@ const CP = {
     updateBimesterButtonsUI() {
       const container = document.getElementById("bimesterButtonsContainer");
       if (!container) return;
+
+      if (this._bimesterButtonsYear !== CP.state.refDate.getFullYear()) {
+        this.initBimesterButtons();
+      }
 
       container.querySelectorAll(".bimester-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.bimester === CP.state.selectedBimester);
@@ -1114,10 +1172,29 @@ const CP = {
       const deadlinesContainer = document.getElementById("coordinationDeadlinesListContainer");
       if (deadlinesContainer) {
         const todayISO = CP.utils.toISO(today);
-        const upcoming = allEvents
+        const rawUpcoming = allEvents
           .filter(ev => ev.category !== "letivo" && (ev.dateEnd || ev.dateStart) >= todayISO)
-          .sort((a, b) => a.dateStart.localeCompare(b.dateStart))
-          .slice(0, 10);
+          .sort((a, b) => a.dateStart.localeCompare(b.dateStart));
+
+        // Junta eventos contínuos com mesmo título e categoria
+        const mergedUpcoming = [];
+        for (const ev of rawUpcoming) {
+          const evEnd = ev.dateEnd || ev.dateStart;
+          const prev = mergedUpcoming.find(m => {
+            if (m.title !== ev.title || m.category !== ev.category) return false;
+            const prevEndDate = CP.utils.parseISO(m.dateEnd || m.dateStart);
+            const nextDayISO = CP.utils.toISO(CP.utils.addDays(prevEndDate, 1));
+            return ev.dateStart <= nextDayISO;
+          });
+          if (prev) {
+            const prevEnd = prev.dateEnd || prev.dateStart;
+            if (evEnd > prevEnd) prev.dateEnd = evEnd;
+          } else {
+            mergedUpcoming.push({ ...ev, dateEnd: evEnd });
+          }
+        }
+
+        const upcoming = mergedUpcoming.slice(0, 10);
 
         if (upcoming.length === 0) {
           deadlinesContainer.innerHTML = `<div class="empty-state">Nenhum compromisso agendado a partir de hoje.</div>`;
